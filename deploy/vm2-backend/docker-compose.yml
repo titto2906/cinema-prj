@@ -1,0 +1,14 @@
+# ===== VM2 – Backend (FastAPI) =====
+# Chạy:  cd deploy/vm2-backend && cp .env.example .env && docker compose up -d --build
+name: cinema-backend
+services:
+  backend:
+    build: ../../backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}      # trỏ tới IP VM3
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      RUN_MIGRATIONS: "true"
+    ports:
+      - "${BACKEND_BIND_IP}:8000:8000"   # chỉ nghe trên IP nội bộ; chỉ VM1 được phép kết nối (ufw)

@@ -1,0 +1,22 @@
+# ===== VM3 – Database & Storage =====
+# Chạy:  cd deploy/vm3-database && cp .env.example .env && docker compose up -d
+name: cinema-db
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - /srv/cinema/pgdata:/var/lib/postgresql/data     # Persistent storage nằm trên đĩa của VM3
+      - /srv/cinema/backup:/backup
+    ports:
+      # Chỉ bind vào IP NỘI BỘ của VM3 (vd 10.0.0.13), không bind 0.0.0.0, không mở ra Internet.
+      - "${DB_BIND_IP}:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 3s
+      retries: 10

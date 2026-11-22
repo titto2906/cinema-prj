@@ -1,0 +1,12 @@
+# ===== VM1 – Frontend (React + Nginx) =====
+# Chạy:  cd deploy/vm1-frontend && cp .env.example .env && docker compose up -d --build
+name: cinema-frontend
+services:
+  frontend:
+    build: ../../frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_HOST: ${BACKEND_HOST}     # IP nội bộ VM2
+      BACKEND_PORT: "8000"
+    ports:
+      - "80:80"                         # điểm truy cập công khai duy nhất của hệ thống

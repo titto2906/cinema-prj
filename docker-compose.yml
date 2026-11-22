@@ -1,0 +1,51 @@
+# Chạy CẢ 3 thành phần trên 1 máy để dev/test:   docker compose up --build
+# Mỗi service là một container độc lập, tương ứng 1 VM khi triển khai thật (xem deploy/):
+#   frontend  -> VM1      backend -> VM2      db -> VM3
+name: cinema
+
+services:
+  db:                                     # ===== "VM3": PostgreSQL 16 + volume lưu trữ bền vững =====
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/backup:/backup         # nơi file .dump được ghi ra (xem database/backup/*.sh)
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432" # chỉ localhost của máy dev, KHÔNG public
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:                                # ===== "VM2": FastAPI =====
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}       # host "db" = tên service ở trên
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      RUN_MIGRATIONS: "true"              # tự chạy `alembic upgrade head` khi khởi động
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"      # truy cập Swagger: http://localhost:8000/docs
+
+  frontend:                               # ===== "VM1": React build + Nginx =====
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_HOST: backend               # Nginx proxy /api/* -> http://backend:8000
+      BACKEND_PORT: "8000"
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"       # mở http://localhost:8080
+
+volumes:
+  pgdata:

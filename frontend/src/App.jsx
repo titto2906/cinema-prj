@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
-import { api } from './api/client'
 import { useAuth } from './auth.jsx'
+import Home from './pages/Home.jsx'
+import MovieShowtimes from './pages/MovieShowtimes.jsx'
 
 // Chỉ để ẩn/hiện trang cho tiện. BẢO MẬT THẬT nằm ở backend (JWT + role).
 export function Guard({ roles, children }) {
@@ -9,22 +9,6 @@ export function Guard({ roles, children }) {
   if (!user) return <Navigate to="/login" replace />
   if (roles && !roles.includes(user.role)) return <p className="page error">Bạn không có quyền truy cập trang này.</p>
   return children
-}
-
-// Trang tạm kiểm tra /api/v1/health qua client.js trước khi ghép Home.jsx
-function HealthPage() {
-  const [state, setState] = useState('đang kiểm tra...')
-  useEffect(() => {
-    api.health()
-      .then((d) => setState(`backend: ${d.status}, database: ${d.database}`))
-      .catch((e) => setState('LỖI: ' + e.message))
-  }, [])
-  return (
-    <div className="page">
-      <h2>🎬 Cinema Star</h2>
-      <p>{state}</p>
-    </div>
-  )
 }
 
 export default function App() {
@@ -49,7 +33,8 @@ export default function App() {
         )}
       </header>
       <Routes>
-        <Route path="/" element={<HealthPage />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/movies/:id" element={<MovieShowtimes />} />
         <Route path="*" element={<p className="page">Không tìm thấy trang.</p>} />
       </Routes>
     </>

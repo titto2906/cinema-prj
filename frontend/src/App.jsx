@@ -1,5 +1,7 @@
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { useAuth } from './auth.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 import Home from './pages/Home.jsx'
 import MovieShowtimes from './pages/MovieShowtimes.jsx'
 
@@ -34,6 +36,8 @@ export default function App() {
       </header>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/movies/:id" element={<MovieShowtimes />} />
         <Route path="*" element={<p className="page">Không tìm thấy trang.</p>} />
       </Routes>

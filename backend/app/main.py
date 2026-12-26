@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import Connection, text
 from app.routers import catalog
-from app.routers import auth, catalog, bookings, payments, checkin
+from app.routers import auth, catalog, bookings, payments, checkin, admin
 from contextlib import asynccontextmanager
 import logging
 import threading
@@ -54,4 +54,5 @@ api.include_router(catalog.router)
 api.include_router(bookings.router)
 api.include_router(payments.router)
 api.include_router(checkin.router)
+api.include_router(admin.router)
 app.include_router(api)

@@ -1,17 +1,29 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api/client'
+import { useAuth } from '../auth.jsx'
+
+const POLL_MS = 5000 // "real-time" bằng polling 5s. Có thể nâng cấp WebSocket/SSE sau.
 
 export default function SeatPicker() {
   const { id } = useParams()
+  const { user } = useAuth()
+  const nav = useNavigate()
   const [info, setInfo] = useState(null)
   const [seats, setSeats] = useState([])
   const [picked, setPicked] = useState([])
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
   const load = useCallback(() => api.seats(id).then(setSeats).catch((e) => setError(e.message)), [id])
   useEffect(() => { api.showtime(id).then(setInfo).catch((e) => setError(e.message)) }, [id])
-  useEffect(() => { load() }, [load])
+  useEffect(() => { load(); const t = setInterval(load, POLL_MS); return () => clearInterval(t) }, [load])
+
+  // Bỏ chọn ghế vừa bị người khác giữ/mua
+  useEffect(() => {
+    const free = new Set(seats.filter((s) => s.status === 'AVAILABLE').map((s) => s.id))
+    setPicked((p) => (p.every((x) => free.has(x)) ? p : p.filter((x) => free.has(x))))
+  }, [seats])
 
   const rows = useMemo(() => {
     const m = {}
@@ -22,6 +34,18 @@ export default function SeatPicker() {
   const toggle = (s) => {
     if (s.status !== 'AVAILABLE') return
     setPicked((p) => (p.includes(s.id) ? p.filter((x) => x !== s.id) : p.length < 8 ? [...p, s.id] : p))
+  }
+
+  async function hold() {
+    if (!user) return nav('/login', { state: { from: `/showtimes/${id}` } })
+    setBusy(true); setError('')
+    try {
+      const b = await api.createBooking({ showtime_id: Number(id), seat_ids: picked })
+      nav(`/checkout/${b.id}`)
+    } catch (e) {
+      setError(e.status === 409 ? 'Ghế vừa có người khác giữ, vui lòng chọn ghế khác.' : e.message)
+      load(); setPicked([])
+    } finally { setBusy(false) }
   }
 
   return (
@@ -45,6 +69,7 @@ export default function SeatPicker() {
       </div>
       <div className="row" style={{ justifyContent: 'center' }}>
         <span>Đã chọn: {picked.length} ghế</span>
+        <button disabled={!picked.length || busy} onClick={hold}>Tiếp tục (giữ ghế 5 phút)</button>
       </div>
       {error && <p className="error" style={{ textAlign: 'center' }}>{error}</p>}
     </div>

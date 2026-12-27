@@ -4,6 +4,7 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Home from './pages/Home.jsx'
 import MovieShowtimes from './pages/MovieShowtimes.jsx'
+import SeatPicker from './pages/SeatPicker.jsx'
 
 // Chỉ để ẩn/hiện trang cho tiện. BẢO MẬT THẬT nằm ở backend (JWT + role).
 export function Guard({ roles, children }) {
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/movies/:id" element={<MovieShowtimes />} />
+        <Route path="/showtimes/:id" element={<SeatPicker />} />
         <Route path="*" element={<p className="page">Không tìm thấy trang.</p>} />
       </Routes>
     </>

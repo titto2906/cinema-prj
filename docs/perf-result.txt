@@ -1,0 +1,99 @@
+Timing is off.
+Pager usage is off.
+=== CHUẨN BỊ: bỏ 2 index, cập nhật thống kê ===
+DROP INDEX
+DROP INDEX
+ANALYZE
+ANALYZE
+
+######## TRƯỚC KHI ĐÁNH INDEX ########
+--- Q-A: suất chiếu sắp tới của 1 phim (movie_id, start_time) ---
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1028.29..1028.33 rows=15 width=24) (actual time=1.611..1.614 rows=15 loops=1)
+   Buffers: shared hit=328
+   ->  Sort  (cost=1028.29..1028.33 rows=15 width=24) (actual time=1.610..1.611 rows=15 loops=1)
+         Sort Key: start_time
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=328
+         ->  Seq Scan on showtimes  (cost=0.00..1028.00 rows=15 width=24) (actual time=0.617..1.603 rows=15 loops=1)
+               Filter: ((movie_id = 1) AND (start_time >= (now() - '30 days'::interval)))
+               Rows Removed by Filter: 34985
+               Buffers: shared hit=328
+ Planning:
+   Buffers: shared hit=41
+ Planning Time: 0.158 ms
+ Execution Time: 1.631 ms
+(14 rows)
+
+--- Q-B: lịch sử đơn PAID của 1 user, mới nhất trước ---
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=4432.10..4432.12 rows=7 width=32) (actual time=7.579..7.581 rows=8 loops=1)
+   Buffers: shared hit=2632
+   ->  Sort  (cost=4432.10..4432.12 rows=7 width=32) (actual time=7.577..7.578 rows=8 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=2632
+         ->  Seq Scan on bookings  (cost=0.00..4432.00 rows=7 width=32) (actual time=1.367..7.566 rows=8 loops=1)
+               Filter: ((user_id = 5000) AND ((status)::text = 'PAID'::text))
+               Rows Removed by Filter: 119992
+               Buffers: shared hit=2632
+ Planning:
+   Buffers: shared hit=38
+ Planning Time: 0.200 ms
+ Execution Time: 7.597 ms
+(14 rows)
+
+
+=== ĐÁNH INDEX ===
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+ANALYZE
+
+######## SAU KHI ĐÁNH INDEX ########
+--- Q-A ---
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=55.42..55.46 rows=15 width=24) (actual time=0.080..0.083 rows=15 loops=1)
+   Buffers: shared hit=18 read=2
+   ->  Sort  (cost=55.42..55.46 rows=15 width=24) (actual time=0.079..0.080 rows=15 loops=1)
+         Sort Key: start_time
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=18 read=2
+         ->  Bitmap Heap Scan on showtimes  (cost=4.45..55.13 rows=15 width=24) (actual time=0.048..0.072 rows=15 loops=1)
+               Recheck Cond: ((movie_id = 1) AND (start_time >= (now() - '30 days'::interval)))
+               Heap Blocks: exact=15
+               Buffers: shared hit=18 read=2
+               ->  Bitmap Index Scan on idx_showtimes_movie_time  (cost=0.00..4.45 rows=15 width=0) (actual time=0.020..0.021 rows=15 loops=1)
+                     Index Cond: ((movie_id = 1) AND (start_time >= (now() - '30 days'::interval)))
+                     Buffers: shared hit=3 read=2
+ Planning:
+   Buffers: shared hit=14 read=1
+ Planning Time: 0.171 ms
+ Execution Time: 0.104 ms
+(17 rows)
+
+--- Q-B ---
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=31.61..31.63 rows=7 width=32) (actual time=0.031..0.032 rows=8 loops=1)
+   Buffers: shared hit=8 read=3
+   ->  Sort  (cost=31.61..31.63 rows=7 width=32) (actual time=0.030..0.031 rows=8 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=8 read=3
+         ->  Bitmap Heap Scan on bookings  (cost=4.49..31.51 rows=7 width=32) (actual time=0.018..0.027 rows=8 loops=1)
+               Recheck Cond: ((user_id = 5000) AND ((status)::text = 'PAID'::text))
+               Heap Blocks: exact=8
+               Buffers: shared hit=8 read=3
+               ->  Bitmap Index Scan on idx_bookings_user_status  (cost=0.00..4.49 rows=7 width=0) (actual time=0.014..0.014 rows=8 loops=1)
+                     Index Cond: ((user_id = 5000) AND ((status)::text = 'PAID'::text))
+                     Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=22 read=1
+ Planning Time: 0.113 ms
+ Execution Time: 0.043 ms
+(17 rows)
+

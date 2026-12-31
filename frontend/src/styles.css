@@ -4282,3 +4282,834 @@ button.schedule-delete:not(:disabled):hover {
   .staff-page.staff-v2 .staff-metric > strong { font-size: 28px; }
   .staff-page.staff-v2 .lookup-form { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 32. RENAISSANCE PERFORMANCE REGISTER — ADMIN SHOWTIMES */
+.showtimes-admin.schedule-v2 {
+  --schedule-paper: #f5efdf;
+  --schedule-gold: #ae9158;
+  --schedule-wine: #732b35;
+  --schedule-olive: #53644c;
+  --schedule-serif: Georgia, "Times New Roman", serif;
+  --schedule-ink: #43372d;
+}
+.showtimes-admin.schedule-v2 .admin-heading {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 235px;
+  aspect-ratio: 4 / 1;
+  padding: 24px 29%;
+  margin: 0 0 20px;
+  text-align: center;
+  background: var(--schedule-paper) url('/artwork/admin-showtimes-header.png') center / 100% 100% no-repeat;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.showtimes-admin.schedule-v2 .admin-heading::before,
+.showtimes-admin.schedule-v2 .admin-heading::after {
+  display: none;
+  content: none;
+}
+.showtimes-admin.schedule-v2 .admin-heading .eyebrow,
+.showtimes-admin.schedule-v2 .schedule-create-layout > .ornate-card > .eyebrow,
+.showtimes-admin.schedule-v2 .schedule-register > .eyebrow {
+  font-family: var(--schedule-serif);
+  font-size: clamp(12px, 1.3vw, 16px);
+  color: var(--schedule-olive);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  line-height: 1.5;
+}
+.showtimes-admin.schedule-v2 .admin-heading .checkout-flourish {
+  width: min(100%, 340px);
+  max-width: 100%;
+  margin: 12px auto;
+}
+.showtimes-admin.schedule-v2 .admin-heading h1 {
+  font-family: var(--schedule-serif);
+  color: var(--schedule-wine);
+  font-size: clamp(29px, 3.2vw, 43px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 6px 0 10px;
+}
+.showtimes-admin.schedule-v2 .admin-heading p {
+  font-family: var(--schedule-serif);
+  font-size: 16px;
+  font-style: italic;
+  color: #745841;
+  line-height: 1.5;
+  margin: 0;
+}
+.showtimes-admin.schedule-v2 .schedule-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 22px;
+}
+.showtimes-admin.schedule-v2 .schedule-metric {
+  position: relative;
+  min-width: 0;
+  min-height: 125px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 18px;
+  border: 3px double var(--schedule-gold);
+  background: rgba(255, 251, 239, .46);
+  box-shadow: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+.showtimes-admin.schedule-v2 .schedule-metric::before,
+.showtimes-admin.schedule-v2 .schedule-metric::after {
+  content: "";
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  background: url('/artwork/botanical-corner.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+.showtimes-admin.schedule-v2 .schedule-metric::before { top: 5px; left: 5px; }
+.showtimes-admin.schedule-v2 .schedule-metric::after { bottom: 5px; right: 5px; transform: rotate(180deg); }
+.showtimes-admin.schedule-v2 .schedule-metric > span {
+  color: var(--schedule-olive);
+  font: 700 17px/1.3 var(--schedule-serif);
+}
+.showtimes-admin.schedule-v2 .schedule-metric > strong {
+  color: var(--schedule-wine);
+  font: 700 36px/1.1 var(--schedule-serif);
+  margin: 0;
+}
+.showtimes-admin.schedule-v2 .schedule-metric > .schedule-metric-flourish {
+  color: var(--schedule-gold);
+  font: 400 11px/1 var(--schedule-serif);
+  letter-spacing: 2px;
+}
+.showtimes-admin.schedule-v2 .schedule-create-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 22px;
+  margin: 0 0 24px;
+}
+.showtimes-admin.schedule-v2 .schedule-create-layout > .ornate-card,
+.showtimes-admin.schedule-v2 .schedule-register {
+  min-width: 0;
+  margin: 0;
+  padding: 24px 30px 28px;
+  border: 3px double var(--schedule-gold);
+  box-shadow: none;
+  box-sizing: border-box;
+}
+.showtimes-admin.schedule-v2 .schedule-create-layout > .ornate-card {
+  align-self: stretch;
+  height: auto;
+}
+.showtimes-admin.schedule-v2 .schedule-create-layout > .ornate-card > h2,
+.showtimes-admin.schedule-v2 .schedule-register h2 {
+  color: var(--schedule-wine);
+  font: 500 clamp(24px, 2.3vw, 32px)/1.22 var(--schedule-serif);
+  margin: 8px 0 10px;
+}
+.showtimes-admin.schedule-v2 .schedule-create-layout > .ornate-card > .muted,
+.showtimes-admin.schedule-v2 .schedule-register .register-heading .muted {
+  font: 400 15px/1.45 var(--schedule-serif);
+  margin: 0;
+}
+.showtimes-admin.schedule-v2 .schedule-create-layout .ornament-divider {
+  margin: 15px 0 18px;
+}
+.showtimes-admin.schedule-v2 .schedule-form fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.showtimes-admin.schedule-v2 .schedule-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.showtimes-admin.schedule-v2 .schedule-fields .field,
+.showtimes-admin.schedule-v2 .schedule-filters .field {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.showtimes-admin.schedule-v2 .schedule-fields label,
+.showtimes-admin.schedule-v2 .schedule-filters label {
+  font: 700 15px/1.35 var(--schedule-serif);
+  color: var(--schedule-ink);
+  margin: 0;
+}
+.showtimes-admin.schedule-v2 .schedule-fields input,
+.showtimes-admin.schedule-v2 .schedule-fields select,
+.showtimes-admin.schedule-v2 .schedule-filters input,
+.showtimes-admin.schedule-v2 .schedule-filters select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid #c6ad79;
+  border-radius: 3px;
+  background: #fffcf4;
+  color: var(--schedule-ink);
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+.showtimes-admin.schedule-v2 .schedule-fields input:focus,
+.showtimes-admin.schedule-v2 .schedule-fields select:focus,
+.showtimes-admin.schedule-v2 .schedule-filters input:focus,
+.showtimes-admin.schedule-v2 .schedule-filters select:focus {
+  outline: 2px solid var(--schedule-gold);
+  outline-offset: 2px;
+}
+.showtimes-admin.schedule-v2 .schedule-note {
+  margin: 19px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #d5c29a;
+  border-left: 3px solid var(--schedule-gold);
+  background: rgba(227, 210, 176, .18);
+  line-height: 1.45;
+}
+.showtimes-admin.schedule-v2 .schedule-note strong {
+  font: 700 16px/1.4 var(--schedule-serif);
+  color: var(--schedule-wine);
+}
+.showtimes-admin.schedule-v2 .schedule-note p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 5px 0 0;
+}
+.showtimes-admin.schedule-v2 .schedule-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.showtimes-admin.schedule-v2 .schedule-actions button,
+.showtimes-admin.schedule-v2 .register-heading button,
+.showtimes-admin.schedule-v2 .schedule-filters button {
+  min-height: 43px;
+  padding: 9px 15px;
+  border: 1px solid var(--schedule-gold);
+  border-radius: 3px;
+  font: 700 15px/1.3 var(--schedule-serif);
+}
+.showtimes-admin.schedule-v2 .schedule-actions button[type="submit"] {
+  background: var(--schedule-wine);
+  color: #fff8e6;
+}
+.showtimes-admin.schedule-v2 button.secondary {
+  background: #f7f0df;
+  color: var(--schedule-wine);
+}
+.showtimes-admin.schedule-v2 .schedule-preview {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 22px 30px 35px;
+  background: #4b151e url('/artwork/admin-programme.png') center / 100% 100% no-repeat;
+  color: #f5e6c6;
+  border: 2px solid var(--schedule-gold);
+  box-shadow: none;
+  overflow: hidden;
+  text-align: center;
+  box-sizing: border-box;
+}
+.showtimes-admin.schedule-v2 .schedule-preview::before,
+.showtimes-admin.schedule-v2 .schedule-preview::after,
+.showtimes-admin.schedule-v2 .preview-inner::before,
+.showtimes-admin.schedule-v2 .preview-inner::after {
+  display: none;
+  content: none;
+}
+.showtimes-admin.schedule-v2 .preview-inner {
+  width: 100%;
+  min-width: 0;
+  max-width: 360px;
+  padding: 4px 8% 18px;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+.showtimes-admin.schedule-v2 .preview-crest {
+  width: 76px;
+  height: 58px;
+  border: 0;
+  border-radius: 0;
+  margin: 0 auto 10px;
+  font-size: 0;
+  background: url('/artwork/cinema-emblem.svg') center / contain no-repeat;
+  box-shadow: none;
+}
+.showtimes-admin.schedule-v2 .preview-caption {
+  display: block;
+  color: #ead7a7;
+  font: 700 14px/1.45 var(--schedule-serif);
+  letter-spacing: 1.4px;
+  margin: 0;
+}
+.showtimes-admin.schedule-v2 .preview-divider {
+  color: #c4a567;
+  font-size: 13px;
+  margin: 13px auto;
+}
+.showtimes-admin.schedule-v2 .preview-inner h2 {
+  font: 500 clamp(23px, 2.45vw, 34px)/1.2 var(--schedule-serif);
+  color: #fff1d7;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.showtimes-admin.schedule-v2 .preview-inner > p {
+  font: italic 16px/1.35 var(--schedule-serif);
+  color: #ecd3a6;
+  margin: 0 0 13px;
+}
+.showtimes-admin.schedule-v2 .preview-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  border-top: 1px solid #b89a60;
+  border-bottom: 1px solid #b89a60;
+  padding: 13px 0;
+  margin: 12px 0;
+}
+.showtimes-admin.schedule-v2 .preview-time span {
+  font: 700 13px/1.35 var(--schedule-serif);
+  color: #ead7a7;
+  letter-spacing: .7px;
+}
+.showtimes-admin.schedule-v2 .preview-time strong {
+  font: 500 16px/1.4 var(--schedule-serif);
+  color: #fff1d7;
+  overflow-wrap: anywhere;
+}
+.showtimes-admin.schedule-v2 .preview-time strong + span { margin-top: 6px; }
+.showtimes-admin.schedule-v2 .preview-price {
+  display: block;
+  color: #fff1d7;
+  font: 700 29px/1.2 var(--schedule-serif);
+  margin: 7px 0 0;
+}
+.showtimes-admin.schedule-v2 .register-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.showtimes-admin.schedule-v2 .schedule-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, .95fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+  border: 1px solid #d5c29a;
+  background: rgba(227, 210, 176, .18);
+  margin: 0 0 14px;
+}
+.showtimes-admin.schedule-v2 .schedule-register .table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid #d5c29a;
+}
+.showtimes-admin.schedule-v2 .schedule-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.showtimes-admin.schedule-v2 .schedule-table th {
+  background: #4c1820;
+  color: #fff4dd;
+  font-family: var(--schedule-serif);
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.showtimes-admin.schedule-v2 .schedule-table td {
+  color: var(--schedule-ink);
+  padding: 10px 12px;
+  border-bottom: 1px solid #d7c9ad;
+  vertical-align: middle;
+}
+.showtimes-admin.schedule-v2 .schedule-table tbody tr:nth-child(odd) { background: #fcf8ee; }
+.showtimes-admin.schedule-v2 .schedule-table tbody tr:nth-child(even) { background: #f2ebd9; }
+.showtimes-admin.schedule-v2 .schedule-table tbody tr:hover { background: #eee2c9; }
+.showtimes-admin.schedule-v2 .schedule-table td:nth-child(4),
+.showtimes-admin.schedule-v2 .schedule-table td:nth-child(5),
+.showtimes-admin.schedule-v2 .schedule-table td:nth-child(6) { white-space: nowrap; }
+.showtimes-admin.schedule-v2 .schedule-table .price,
+.showtimes-admin.schedule-v2 .schedule-id { color: var(--schedule-wine); }
+.showtimes-admin.schedule-v2 .schedule-delete {
+  border: 1px solid #b76a6f;
+  border-radius: 3px;
+  padding: 6px 12px;
+  color: #9b2832;
+  background: transparent;
+  font: 700 14px/1.3 var(--schedule-serif);
+  white-space: nowrap;
+}
+.showtimes-admin.schedule-v2 .schedule-delete:hover:not(:disabled) {
+  background: #f6e2df;
+}
+.showtimes-admin.schedule-v2 .schedule-room { display: block; font-size: 13px; color: #796b59; }
+.showtimes-admin.schedule-v2 .staff-footer { margin-top: 20px; font-family: var(--schedule-serif); }
+@media (max-width: 950px) {
+  .showtimes-admin.schedule-v2 .admin-heading {
+    padding: 24px 22%;
+    background-image: linear-gradient(90deg, transparent 10%, rgba(245,239,223,.93) 28%, rgba(245,239,223,.93) 72%, transparent 90%), url('/artwork/admin-showtimes-header.png');
+  }
+  .showtimes-admin.schedule-v2 .schedule-create-layout > .ornate-card,
+  .showtimes-admin.schedule-v2 .schedule-register { padding: 20px 22px; }
+  .showtimes-admin.schedule-v2 .schedule-create-layout { grid-template-columns: minmax(0, 1fr); }
+  .showtimes-admin.schedule-v2 .schedule-preview {
+    width: min(100%, 470px);
+    min-height: 455px;
+    margin-inline: auto;
+  }
+  .showtimes-admin.schedule-v2 .schedule-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .showtimes-admin.schedule-v2 .admin-heading { min-height: 0; aspect-ratio: auto; padding: 25px 16px; background: var(--schedule-paper); }
+  .showtimes-admin.schedule-v2 .schedule-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .showtimes-admin.schedule-v2 .schedule-metric { min-height: 104px; padding: 10px 7px; }
+  .showtimes-admin.schedule-v2 .schedule-metric > span { font-size: 14px; }
+  .showtimes-admin.schedule-v2 .schedule-metric > strong { font-size: 28px; }
+  .showtimes-admin.schedule-v2 .schedule-fields,
+  .showtimes-admin.schedule-v2 .schedule-filters { grid-template-columns: minmax(0, 1fr); }
+  .showtimes-admin.schedule-v2 .schedule-preview { min-height: 420px; padding: 22px 16px 37px; }
+}
+
+/* 33. RENAISSANCE FINANCIAL LEDGER — ADMIN DASHBOARD */
+.dashboard-page.dashboard-v2 {
+  --report-paper: #f6efdf;
+  --report-ink: #392f26;
+  --report-wine: #702d35;
+  --report-gold: #ae9158;
+  --report-olive: #53644c;
+  --report-serif: Georgia, "Times New Roman", serif;
+  color: var(--report-ink);
+}
+.dashboard-page.dashboard-v2 .admin-heading {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 230px;
+  aspect-ratio: 4 / 1;
+  padding: 24px 51% 24px 4%;
+  margin: 0 0 22px;
+  background: var(--report-paper) url('/artwork/admin-dashboard-header.png') center / 100% 100% no-repeat;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.dashboard-page.dashboard-v2 .admin-heading::before,
+.dashboard-page.dashboard-v2 .admin-heading::after { display: none; content: none; }
+.dashboard-page.dashboard-v2 .admin-heading .eyebrow {
+  color: var(--report-olive);
+  font: 700 clamp(12px, 1.3vw, 16px)/1.35 var(--report-serif);
+  letter-spacing: 1.4px;
+}
+.dashboard-page.dashboard-v2 .admin-heading .checkout-flourish {
+  width: min(100%, 315px);
+  max-width: 100%;
+  margin: 12px 0;
+}
+.dashboard-page.dashboard-v2 .admin-heading h1 {
+  color: var(--report-wine);
+  font: 500 clamp(27px, 3.3vw, 43px)/1.15 var(--report-serif);
+  margin: 4px 0 10px;
+  text-align: left;
+}
+.dashboard-page.dashboard-v2 .admin-heading p {
+  color: #645140;
+  font: italic 16px/1.4 var(--report-serif);
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 .dashboard-section {
+  margin: 0 0 30px;
+  min-width: 0;
+}
+.dashboard-page.dashboard-v2 .operations-section {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 3px double var(--report-gold);
+}
+.dashboard-page.dashboard-v2 .dashboard-section-heading {
+  margin: 0 0 16px;
+}
+.dashboard-page.dashboard-v2 .dashboard-section-heading .eyebrow {
+  display: block;
+  color: var(--report-olive);
+  font: 700 13px/1.3 var(--report-serif);
+  letter-spacing: 1.4px;
+}
+.dashboard-page.dashboard-v2 .dashboard-section-heading h2 {
+  margin: 5px 0 0;
+  font: 500 clamp(24px, 2.3vw, 31px)/1.3 var(--report-serif);
+  color: var(--report-wine);
+}
+.dashboard-page.dashboard-v2 .dashboard-section-heading .ornament-divider {
+  margin: 10px 0 0;
+}
+.dashboard-page.dashboard-v2 .ornate-card {
+  min-width: 0;
+  padding: 20px 25px;
+  border: 3px double var(--report-gold);
+  box-shadow: none;
+  box-sizing: border-box;
+  margin: 0 0 18px;
+}
+.dashboard-page.dashboard-v2 .ornate-card h3 {
+  color: var(--report-wine);
+  font: 600 22px/1.28 var(--report-serif);
+  margin: 0 0 10px;
+}
+.dashboard-page.dashboard-v2 .ornate-card .muted {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+.dashboard-page.dashboard-v2 .dashboard-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 .field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 .field label {
+  color: var(--report-ink);
+  font: 700 15px/1.35 var(--report-serif);
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 input,
+.dashboard-page.dashboard-v2 select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  height: 43px;
+  padding: 7px 10px;
+  border: 1px solid #c6ad79;
+  background: #fffcf4;
+  color: var(--report-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 3px;
+  margin: 0;
+  box-sizing: border-box;
+}
+.dashboard-page.dashboard-v2 input:focus,
+.dashboard-page.dashboard-v2 select:focus,
+.dashboard-page.dashboard-v2 button:focus-visible {
+  outline: 2px solid var(--report-gold);
+  outline-offset: 2px;
+}
+.dashboard-page.dashboard-v2 .dashboard-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.dashboard-page.dashboard-v2 button {
+  min-height: 43px;
+  padding: 8px 14px;
+  border: 1px solid var(--report-gold);
+  border-radius: 3px;
+  background: var(--report-wine);
+  color: #fff5df;
+  font: 700 14px/1.3 var(--report-serif);
+  white-space: nowrap;
+}
+.dashboard-page.dashboard-v2 button.secondary {
+  background: #f7efdd;
+  color: var(--report-wine);
+}
+.dashboard-page.dashboard-v2 button:disabled { opacity: .48; cursor: not-allowed; }
+.dashboard-page.dashboard-v2 .dashboard-filter-help {
+  font-size: 12px;
+  color: #756856;
+  margin: 9px 0 0;
+}
+.dashboard-page.dashboard-v2 .revenue-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 6 / 1;
+  padding: 22px 15%;
+  margin: 0 0 18px;
+  overflow: hidden;
+  background: #501822 url('/artwork/admin-revenue-certificate.png') center / 100% 100% no-repeat;
+  border: 2px solid var(--report-gold);
+  color: #f9e7bc;
+  box-shadow: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+.dashboard-page.dashboard-v2 .revenue-hero::before,
+.dashboard-page.dashboard-v2 .revenue-hero::after { display: none; content: none; }
+.dashboard-page.dashboard-v2 .revenue-hero-content {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.dashboard-page.dashboard-v2 .revenue-hero h2 {
+  color: #ead5a2;
+  font: 700 clamp(13px, 1.45vw, 18px)/1.3 var(--report-serif);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 9px;
+}
+.dashboard-page.dashboard-v2 .revenue-hero strong {
+  display: block;
+  color: #fff0c9;
+  font: 700 clamp(29px, 4.6vw, 56px)/1.12 var(--report-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 .revenue-hero-divider { color: #c9a965; font-size: 12px; margin-top: 8px; }
+.dashboard-page.dashboard-v2 .revenue-hero p { color: #ebd9b5; font-size: 12px; margin: 6px 0 0; }
+.dashboard-page.dashboard-v2 .dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+.dashboard-page.dashboard-v2 .dashboard-metric {
+  position: relative;
+  min-width: 0;
+  min-height: 122px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 10px;
+  border: 3px double var(--report-gold);
+  background: rgba(255,251,239,.53);
+  box-shadow: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+.dashboard-page.dashboard-v2 .dashboard-metric::before,
+.dashboard-page.dashboard-v2 .dashboard-metric::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: url('/artwork/botanical-corner.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+.dashboard-page.dashboard-v2 .dashboard-metric::before { top: 5px; left: 5px; }
+.dashboard-page.dashboard-v2 .dashboard-metric::after { bottom: 5px; right: 5px; transform: rotate(180deg); }
+.dashboard-page.dashboard-v2 .dashboard-metric-label {
+  color: var(--report-wine);
+  font: 700 16px/1.3 var(--report-serif);
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 .dashboard-metric-value {
+  display: block;
+  color: var(--report-wine);
+  font: 700 clamp(20px, 2.55vw, 35px)/1.18 var(--report-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dashboard-page.dashboard-v2 .dashboard-metric.gold-tone .dashboard-metric-value { color: #87682e; }
+.dashboard-page.dashboard-v2 .dashboard-metric.olive-tone .dashboard-metric-value { color: var(--report-olive); }
+.dashboard-page.dashboard-v2 .dashboard-metric-decoration { font-size: 11px; line-height: 1; color: var(--report-gold); }
+.dashboard-page.dashboard-v2 .dashboard-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin: 0 0 18px;
+}
+.dashboard-page.dashboard-v2 .dashboard-chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 20px;
+}
+.dashboard-page.dashboard-v2 .dashboard-bar-chart {
+  min-width: 0;
+  height: 330px;
+  width: 100%;
+  margin: auto 0;
+}
+.dashboard-page.dashboard-v2 .dashboard-donut {
+  min-width: 0;
+  width: 100%;
+  height: 205px;
+  margin: 0 auto;
+}
+.dashboard-page.dashboard-v2 .dashboard-legend {
+  margin: 5px 0 0;
+  padding: 0;
+}
+.dashboard-page.dashboard-v2 .dashboard-legend-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 0;
+  border-bottom: 1px solid #d7c9ad;
+  font-size: 14px;
+}
+.dashboard-page.dashboard-v2 .legend-dot { width: 11px; height: 11px; border-radius: 1px; }
+.dashboard-page.dashboard-v2 .legend-name small { display: block; font-size: 13px; margin-top: 3px; color: #6d6252; }
+.dashboard-page.dashboard-v2 .dashboard-legend-row > strong { color: var(--report-wine); font: 700 17px/1.2 var(--report-serif); }
+.dashboard-page.dashboard-v2 .dashboard-table-card .table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid #d5c29a;
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 .dashboard-table {
+  width: 100%;
+  min-width: 755px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.dashboard-page.dashboard-v2 .dashboard-table th {
+  background: #4c1820;
+  color: #fff4dd;
+  font: 700 14px/1.35 var(--report-serif);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.dashboard-page.dashboard-v2 .dashboard-table td {
+  color: var(--report-ink);
+  padding: 10px 12px;
+  border-bottom: 1px solid #d7c9ad;
+  vertical-align: middle;
+}
+.dashboard-page.dashboard-v2 .dashboard-table td:nth-child(n+3) { white-space: nowrap; }
+.dashboard-page.dashboard-v2 .dashboard-table tbody tr:nth-child(odd) { background: #fcf8ee; }
+.dashboard-page.dashboard-v2 .dashboard-table tbody tr:nth-child(even) { background: #f2ebd9; }
+.dashboard-page.dashboard-v2 .dashboard-table tbody tr:hover { background: #eee2c9; }
+.dashboard-page.dashboard-v2 .dashboard-table .price,
+.dashboard-page.dashboard-v2 .schedule-id { color: var(--report-wine); font-weight: 700; }
+.dashboard-page.dashboard-v2 .dashboard-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 13px;
+  color: #645643;
+  font-size: 13px;
+}
+.dashboard-page.dashboard-v2 .dashboard-pagination-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dashboard-page.dashboard-v2 .dashboard-pagination button { min-height: 34px; padding: 6px 12px; }
+.dashboard-page.dashboard-v2 .checkin-report-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 185px) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.dashboard-page.dashboard-v2 .checkin-report-filter h3 { margin: 0 0 3px; }
+.dashboard-page.dashboard-v2 .checkin-report-filter .muted { margin: 0; }
+.dashboard-page.dashboard-v2 .checkin-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.dashboard-page.dashboard-v2 .checkin-overview-content { min-width: 0; }
+.dashboard-page.dashboard-v2 .checkin-rate {
+  display: block;
+  font: 700 clamp(38px, 4vw, 56px)/1.15 var(--report-serif);
+  color: var(--report-olive);
+  margin: 10px 0;
+}
+.dashboard-page.dashboard-v2 .checkin-progress { height: 11px; margin: 9px 0; background: #e9dfc4; border: 1px solid #d5c29a; }
+.dashboard-page.dashboard-v2 .checkin-progress > div { height: 100%; background: var(--report-olive); }
+.dashboard-page.dashboard-v2 .checkin-chart { width: 100%; height: 235px; min-width: 0; margin: 0; }
+.dashboard-page.dashboard-v2 .register-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 10px; }
+.dashboard-page.dashboard-v2 .register-heading input { width: min(100%, 300px); }
+.dashboard-page.dashboard-v2 .register-heading .muted { margin: 0; }
+.dashboard-page.dashboard-v2 .dashboard-empty { text-align: center; color: #756856; padding: 20px 10px; }
+.dashboard-page.dashboard-v2 .staff-footer { margin-top: 20px; }
+@media (max-width: 1000px) {
+  .dashboard-page.dashboard-v2 .admin-heading {
+    padding-right: 46%;
+    background-image: linear-gradient(90deg, rgba(246,239,223,.15), rgba(246,239,223,.9) 42%, transparent 65%), url('/artwork/admin-dashboard-header.png');
+  }
+  .dashboard-page.dashboard-v2 .dashboard-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-page.dashboard-v2 .dashboard-charts { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-page.dashboard-v2 .dashboard-donut { max-width: 290px; }
+  .dashboard-page.dashboard-v2 .dashboard-metric-value { font-size: clamp(19px, 2.7vw, 30px); }
+}
+@media (max-width: 640px) {
+  .dashboard-page.dashboard-v2 .admin-heading {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 24px 15px;
+    background: var(--report-paper);
+  }
+  .dashboard-page.dashboard-v2 .admin-heading h1 { font-size: 29px; }
+  .dashboard-page.dashboard-v2 .revenue-hero { padding: 24px 16px; aspect-ratio: auto; min-height: 145px; }
+  .dashboard-page.dashboard-v2 .revenue-hero strong { font-size: clamp(27px, 7vw, 40px); }
+  .dashboard-page.dashboard-v2 .dashboard-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .dashboard-page.dashboard-v2 .dashboard-metric { min-height: 112px; }
+  .dashboard-page.dashboard-v2 .dashboard-metric-label { font-size: 14px; }
+  .dashboard-page.dashboard-v2 .ornate-card { padding: 17px 12px; }
+  .dashboard-page.dashboard-v2 .dashboard-filters { grid-template-columns: minmax(0,1fr); }
+  .dashboard-page.dashboard-v2 .checkin-report-filter { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-page.dashboard-v2 .checkin-overview { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-page.dashboard-v2 .dashboard-bar-chart { min-width: 580px; }
+  .dashboard-page.dashboard-v2 .dashboard-chart-card { overflow-x: auto; }
+  .dashboard-page.dashboard-v2 .dashboard-pagination { align-items: flex-start; }
+}

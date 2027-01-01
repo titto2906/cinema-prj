@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { api } from '../api/client'
+import { bookingStatus } from '../utils/bookingStatus'
 
 const money = (n) =>
   Number(n).toLocaleString('vi-VN') + ' ₫'
@@ -66,6 +67,16 @@ function Countdown({ startTime, now }) {
 
 function Ticket({ ticket, booking }) {
   const checkedIn = ticket.status === 'CHECKED_IN'
+  const [copyMessage, setCopyMessage] = useState('')
+
+  async function copyTicketCode() {
+    try {
+      await navigator.clipboard.writeText(ticket.qr_code)
+      setCopyMessage('Đã sao chép mã soát vé.')
+    } catch {
+      setCopyMessage('Hãy chọn và sao chép mã TK bên dưới.')
+    }
+  }
 
   return (
     <article className="admission-ticket">
@@ -147,8 +158,16 @@ function Ticket({ ticket, booking }) {
         </div>
 
         <strong className="admission-code">
-          {booking.booking_code}
+          Mã đơn: {booking.booking_code}
         </strong>
+
+        <button type="button" className="secondary" onClick={copyTicketCode}>
+          Sao chép mã soát vé
+        </button>
+        <p className="muted" style={{ overflowWrap: 'anywhere', userSelect: 'text', fontSize: '12px' }}>
+          {ticket.qr_code}
+        </p>
+        {copyMessage && <small role="status">{copyMessage}</small>}
 
         <span className={
           'badge ' + (checkedIn ? 'used' : '')
@@ -177,19 +196,34 @@ export default function MyTickets() {
   useEffect(() => {
     let active = true
 
-    api.myTickets()
-      .then((data) => {
-        if (active) setList(data)
-      })
-      .catch((e) => {
+    let inFlight = false
+    async function refresh() {
+      if (!active || inFlight) return
+      inFlight = true
+      try {
+        const data = await api.myTickets()
+        if (active) {
+          setList(data)
+          setError('')
+        }
+      } catch (e) {
         if (active) setError(e.message)
-      })
-      .finally(() => {
+      } finally {
+        inFlight = false
         if (active) setLoading(false)
-      })
+      }
+    }
+
+    refresh()
+    const timer = setInterval(() => {
+      if (!document.hidden) refresh()
+    }, 10000)
+    window.addEventListener('focus', refresh)
 
     return () => {
       active = false
+      clearInterval(timer)
+      window.removeEventListener('focus', refresh)
     }
   }, [])
 
@@ -206,14 +240,20 @@ export default function MyTickets() {
     b.status === 'PAID' &&
     new Date(b.start_time).getTime() > now
 
-  const filtered = list
+  const currentList = list.map((b) => ({ ...b, status: bookingStatus(b, now) }))
+
+  const filtered = currentList
     .filter((b) => {
       if (filter === 'UPCOMING') {
         return upcoming(b)
       }
 
+      if (filter === 'PENDING') {
+        return b.status === 'PENDING'
+      }
+
       if (filter === 'HISTORY') {
-        return !upcoming(b)
+        return b.status !== 'PENDING' && !upcoming(b)
       }
 
       return true
@@ -280,6 +320,7 @@ export default function MyTickets() {
         {[
           ['ALL', 'Tất cả'],
           ['UPCOMING', 'Sắp diễn ra'],
+          ['PENDING', 'Chờ thanh toán'],
           ['HISTORY', 'Lịch sử đặt vé'],
         ].map(([value, label]) => (
           <button

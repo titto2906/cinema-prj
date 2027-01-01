@@ -34,7 +34,7 @@ export default function AdminShowtimes() {
     setLoadError('')
 
     try {
-      const data = await api.adminShowtimes()
+      const data = await api.adminShowtimes({ limit: 500 })
       setList(data)
     } catch (err) {
       setLoadError(err.message)
@@ -73,6 +73,17 @@ export default function AdminShowtimes() {
     e.preventDefault()
 
     if (busy) return
+
+    const start = Date.parse(f.start_time)
+    const price = Number(f.base_price)
+    if (!Number.isFinite(start) || start <= Date.now()) {
+      setMsg({ ok: false, text: 'Thời gian bắt đầu phải ở trong tương lai.' })
+      return
+    }
+    if (!Number.isFinite(price) || price <= 0) {
+      setMsg({ ok: false, text: 'Giá vé cơ bản phải lớn hơn 0.' })
+      return
+    }
 
     setBusy(true)
     setMsg(null)
@@ -236,7 +247,7 @@ export default function AdminShowtimes() {
       <section className="schedule-metrics">
 
         <article className="schedule-metric">
-          <span>Tổng suất chiếu</span>
+          <span>{list.length >= 500 ? "Suất chiếu đã tải" : "Tổng suất chiếu"}</span>
           <strong>{loading || loadError ? '—' : list.length}</strong>
           <small className="schedule-metric-flourish" aria-hidden="true">──── ◆ ────</small>
         </article>
@@ -356,7 +367,7 @@ export default function AdminShowtimes() {
                   <input
                     id="base-price"
                     type="number"
-                    min="0"
+                    min="1"
                     step="1"
                     value={f.base_price}
                     onChange={set('base_price')}

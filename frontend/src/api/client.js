@@ -3,6 +3,8 @@
 //   prod -> Nginx (VM1) -> Backend (VM2)
 const BASE = '/api/v1'
 
+export const AUTH_EXPIRED_EVENT = 'cinema:auth-expired'
+
 export class ApiError extends Error {
   constructor(status, detail) {
     super(typeof detail === 'string' ? detail : detail?.message || 'Có lỗi xảy ra')
@@ -15,13 +17,23 @@ export function getToken() { return localStorage.getItem('token') }
 
 async function request(method, path, body) {
   const headers = { 'Content-Type': 'application/json' }
-  const token = getToken()
-  if (token) headers.Authorization = `Bearer ${token}`
+  const sentToken = getToken()
+  if (sentToken) headers.Authorization = `Bearer ${sentToken}`
   const res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
   if (res.status === 204) return null
   const data = await res.json().catch(() => null)
   if (!res.ok) {
-    if (res.status === 401 && token) { localStorage.removeItem('token'); localStorage.removeItem('user') }
+    // AU-03: Chỉ xóa phiên nếu token hiện tại vẫn là token của request bị 401
+    // (tránh response cũ làm mất phiên đăng nhập mới), đồng thời phát sự kiện cho AuthProvider.
+    if (res.status === 401 && sentToken && getToken() === sentToken) {
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+      window.dispatchEvent(
+        new CustomEvent(AUTH_EXPIRED_EVENT, {
+          detail: 'Phiên đăng nhập đã hết hạn hoặc không còn hợp lệ. Vui lòng đăng nhập lại.',
+        })
+      )
+    }
     const d = data?.detail
     throw new ApiError(res.status, Array.isArray(d) ? d.map((x) => x.msg).join('; ') : d)
   }

@@ -411,7 +411,7 @@ export default function AdminDashboard() {
 
           </form>
 
-          <p className="dashboard-filter-help">Để trống ngày nếu không giới hạn thời gian báo cáo.</p>
+          <p className="dashboard-filter-help">Báo cáo lọc theo ngày chiếu, không phải ngày thanh toán. Để trống nếu không giới hạn ngày.</p>
 
           {cinemaError && (
             <p className="error">
@@ -766,7 +766,7 @@ export default function AdminDashboard() {
               <h3>Ngày báo cáo soát vé</h3>
 
               <p className="muted">
-                Để trống ngày để xem báo cáo không giới hạn ngày.
+                Lọc theo ngày chiếu. Để trống để xem tất cả các ngày.
               </p>
             </div>
 
@@ -841,6 +841,9 @@ export default function AdminDashboard() {
                 <p className="muted">
                   {number(stats.checked_in)} trên tổng số
                   {' '}{number(checkinTotal)} vé trong báo cáo
+                </p>
+                <p className="muted">
+                  Vé chưa soát gồm cả vé của suất chiếu chưa diễn ra; tỷ lệ này không phải tỷ lệ khách bỏ vé.
                 </p>
 
                 <div className="checkin-progress">

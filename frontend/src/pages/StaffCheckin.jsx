@@ -35,7 +35,11 @@ export default function StaffCheckin() {
 
     try {
       const response = await api.verifyQr(value)
+      if (response?.result !== 'OK') {
+        throw new Error('Phản hồi xác thực không hợp lệ.')
+      }
 
+      setCode('')
       const entry = {
         ...response,
         ok: true,
@@ -48,11 +52,16 @@ export default function StaffCheckin() {
         [entry, ...old].slice(0, 10)
       )
     } catch (err) {
+      // 400/404/409 are the check-in API's business rejections.
+      // Other failures do not establish whether the ticket is valid.
+      const rejected = [400, 404, 409].includes(err.status)
       const entry = {
         ok: false,
-        message: err.message,
+        systemError: !rejected,
+        message: rejected ? err.message : 'Không thể xác minh vé: ' + err.message,
         scannedAt: new Date(),
       }
+      if (rejected) setCode('')
 
       setResult(entry)
 
@@ -60,7 +69,6 @@ export default function StaffCheckin() {
         [entry, ...old].slice(0, 10)
       )
     } finally {
-      setCode('')
       setVerifying(false)
       verifyLock.current = false
 
@@ -104,7 +112,7 @@ export default function StaffCheckin() {
   ).length
 
   const failedCount = history.filter(
-    (item) => !item.ok
+    (item) => !item.ok && !item.systemError
   ).length
 
   return (
@@ -156,7 +164,7 @@ export default function StaffCheckin() {
 
         <div className="staff-metric">
           <span className="eyebrow">
-            KHÔNG HỢP LỆ
+            VÉ BỊ TỪ CHỐI
           </span>
 
           <strong className="metric-failed">
@@ -237,7 +245,7 @@ export default function StaffCheckin() {
               <h3>
                 {result.ok
                   ? 'Vé hợp lệ'
-                  : 'Không thể xác thực'}
+                  : result.systemError ? 'Lỗi xác minh hệ thống' : 'Không thể xác thực'}
               </h3>
 
               {result.ok ? (
@@ -248,10 +256,14 @@ export default function StaffCheckin() {
                     Ghế {result.seat}
                   </strong>
 
+                  <p>Giờ chiếu: {new Date(result.start_time).toLocaleString('vi-VN')}</p>
                   <p>Soát vé thành công</p>
                 </>
               ) : (
-                <p>{result.message}</p>
+                <div>
+                  <p>{result.message}</p>
+                  {result.systemError && <p>Kiểm tra kết nối hoặc đăng nhập lại rồi thử xác minh.</p>}
+                </div>
               )}
 
             </div>
@@ -273,6 +285,11 @@ export default function StaffCheckin() {
             Tối đa 10 lượt xác thực gần nhất
             trong phiên mở trang.
           </p>
+          {history.some((item) => item.systemError) && (
+            <p className="muted">
+              Lỗi hệ thống: {history.filter((item) => item.systemError).length} lượt (không tính là vé bị từ chối).
+            </p>
+          )}
 
           <div className="ornament-divider">◆</div>
 
@@ -304,7 +321,7 @@ export default function StaffCheckin() {
                     <strong>
                       {item.ok
                         ? item.movie
-                        : 'Xác thực thất bại'}
+                        : item.systemError ? 'Lỗi hệ thống' : 'Xác thực thất bại'}
                     </strong>
 
                     <span>

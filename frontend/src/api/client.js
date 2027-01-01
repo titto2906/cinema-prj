@@ -57,7 +57,7 @@ export const api = {
   verifyQr: (qr_code) => request('POST', '/checkin/verify', { qr_code }),
   lookup: (params) => request('GET', `/checkin/lookup${qs(params)}`),
   // admin
-  adminShowtimes: () => request('GET', '/admin/showtimes'),
+  adminShowtimes: (params) => request('GET', `/admin/showtimes${qs(params)}`),
   adminAuditoriums: () => request('GET', '/admin/auditoriums'),
   adminCreateShowtime: (b) => request('POST', '/admin/showtimes', b),
   adminDeleteShowtime: (id) => request('DELETE', `/admin/showtimes/${id}`),

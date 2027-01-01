@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api/client'
+import { bookingStatus } from '../utils/bookingStatus'
 
 // Artwork only: exact product names supplied by the existing API.
 const CONCESSION_ARTWORK = {
@@ -32,12 +33,15 @@ export default function Checkout() {
   const [menu, setMenu] = useState([])
   const [qty, setQty] = useState({})
   const [method, setMethod] = useState('MOMO')
-  const [left, setLeft] = useState(null)
+  const [now, setNow] = useState(Date.now())
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     let active = true
+    setBooking(null)
+    setError('')
+    setNow(Date.now())
 
     Promise.all([
       api.booking(bookingId),
@@ -74,15 +78,7 @@ export default function Checkout() {
     if (!booking?.expires_at) return
 
     function tick() {
-      setLeft(
-        Math.max(
-          0,
-          Math.ceil(
-            (new Date(booking.expires_at).getTime()
-              - Date.now()) / 1000
-          )
-        )
-      )
+      setNow(Date.now())
     }
 
     tick()
@@ -103,7 +99,7 @@ export default function Checkout() {
   }
 
   async function pay() {
-    if (busy || expired) return
+    if (busy || expired || !Number.isFinite(Date.parse(booking.expires_at)) || Date.parse(booking.expires_at) <= Date.now()) return
 
     setBusy(true)
     setError('')
@@ -126,13 +122,21 @@ export default function Checkout() {
       nav('/my-tickets')
     } catch (e) {
       setError(e.message)
+      // An API error does not prove the booking is still unpaid.
+      try {
+        const updated = await api.booking(bookingId)
+        setBooking(updated)
+        if (updated.status === 'PAID') nav('/my-tickets')
+      } catch {
+        // Keep the original error if verification is unavailable.
+      }
     } finally {
       setBusy(false)
     }
   }
 
   async function cancel() {
-    if (busy) return
+    if (busy || expired || Date.parse(booking.expires_at) <= Date.now()) return
 
     if (!window.confirm('Bạn muốn hủy đơn đặt vé?')) {
       return
@@ -163,19 +167,33 @@ export default function Checkout() {
     )
   }
 
-  const expired =
-    left === 0 || booking.status !== 'PENDING'
+  const status = bookingStatus(booking, now)
+  const expired = status !== 'PENDING'
+  const deadline = Date.parse(booking.expires_at)
+  const left = Number.isFinite(deadline)
+    ? Math.max(0, Math.ceil((deadline - now) / 1000))
+    : null
+  const canRebook = new Date(booking.start_time).getTime() > now
+  const statusMessage = {
+    PAID: 'Đơn đặt vé đã được thanh toán.',
+    CANCELLED: 'Đơn đặt vé đã bị hủy.',
+    EXPIRED: 'Đơn đặt vé đã hết thời gian giữ ghế.',
+  }[status] || 'Đơn không còn ở trạng thái chờ thanh toán.'
 
   const ticketTotal = booking.tickets.reduce(
     (sum, t) => sum + Number(t.price),
     0
   )
 
-  const foodTotal = menu.reduce(
-    (sum, c) =>
-      sum + Number(c.price) * (qty[c.id] || 0),
-    0
-  )
+  const foodTotal = expired
+    ? (booking.concessions || []).reduce(
+        (sum, c) => sum + Number(c.unit_price) * c.quantity, 0
+      )
+    : menu.reduce(
+        (sum, c) =>
+          sum + Number(c.price) * (qty[c.id] || 0),
+        0
+      )
 
   const minutes = String(
     Math.floor((left || 0) / 60)
@@ -219,9 +237,8 @@ export default function Checkout() {
       )}
 
       {expired && (
-        <p className="notice error">
-          Đơn đặt vé đã hết hạn hoặc không còn
-          ở trạng thái chờ thanh toán.
+        <p className={status === 'PAID' ? 'notice' : 'notice error'} role="status">
+          {statusMessage}
         </p>
       )}
 
@@ -445,29 +462,39 @@ export default function Checkout() {
               <span>Tổng thanh toán</span>
 
               <strong className="total-price">
-                {money(ticketTotal + foodTotal)}
+                {money(expired ? booking.total_amount : ticketTotal + foodTotal)}
               </strong>
             </div>
 
-            <button
-              className="checkout-pay"
-              disabled={
-                busy || expired || left === null
-              }
-              onClick={pay}
-            >
-              {busy
-                ? 'Đang xử lý...'
-                : 'Xác nhận thanh toán'}
-            </button>
+            {expired ? (
+              <button
+                className="checkout-pay"
+                disabled={busy}
+                onClick={() => nav(status === 'PAID'
+                  ? '/my-tickets'
+                  : canRebook ? `/showtimes/${booking.showtime_id}` : '/')}
+              >
+                {status === 'PAID' ? 'Xem vé điện tử' : canRebook ? 'Chọn ghế lại' : 'Chọn suất chiếu khác'}
+              </button>
+            ) : (
+              <>
+                <button
+                  className="checkout-pay"
+                  disabled={busy || left === null}
+                  onClick={pay}
+                >
+                  {busy ? 'Đang xử lý...' : 'Xác nhận thanh toán'}
+                </button>
 
-            <button
-              className="secondary checkout-cancel"
-              disabled={busy || expired}
-              onClick={cancel}
-            >
-              Hủy đặt vé
-            </button>
+                <button
+                  className="secondary checkout-cancel"
+                  disabled={busy}
+                  onClick={cancel}
+                >
+                  Hủy đặt vé
+                </button>
+              </>
+            )}
 
             <p className="receipt-footer">
               CINEMA STAR

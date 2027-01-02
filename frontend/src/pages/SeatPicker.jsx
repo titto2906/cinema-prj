@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api/client'
 import { useAuth } from '../auth.jsx'
+import { getFilmInfo } from '../data/filmInfo'
+import './SeatPicker.css'
 
 const POLL_MS = 5000 // "real-time" bằng polling 5s. Có thể nâng cấp WebSocket/SSE sau.
 const MAX_SEATS = 8
@@ -272,8 +274,32 @@ export default function SeatPicker() {
     }
   }
 
+  // Chỉ dùng metadata để trang trí; không đổi ID phim hay dữ liệu suất chiếu.
+  const film = getFilmInfo(info)
+  const backdropFile = film?.posterUrl?.match(/\b(film-\d{2}\.webp)$/)?.[1]
+  const backdropUrl = backdropFile ? `/artwork/film-backdrops/${backdropFile}` : null
+  const stageColumns = Math.max(0, ...rows.map(([, list]) => list.length)) || 10
+  const showtimeLabel = info ? new Date(info.start_time).toLocaleString('vi-VN') : ''
+  const basePrice = info?.base_price != null && Number.isFinite(Number(info.base_price))
+    ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(info.base_price))
+    : null
+
   return (
-    <main className="page">
+    <main className="page seat-picker-page">
+      {backdropUrl && (
+        <div
+          key={backdropUrl}
+          className="seat-page-watermark"
+          aria-hidden="true"
+          style={{ '--film-watermark': `url("${backdropUrl}")` }}
+        >
+          <img
+            src={backdropUrl}
+            alt=""
+            onError={(e) => { e.currentTarget.hidden = true }}
+          />
+        </div>
+      )}
       <div style={{ marginBottom: 12 }}>
         <Link
           to={info?.movie_id ? `/movies/${info.movie_id}` : '/'}
@@ -284,22 +310,17 @@ export default function SeatPicker() {
         </Link>
       </div>
 
-      <header className="checkout-heading">
-        <div className="eyebrow">CINEMA STAR · TEATRO CLASSICO</div>
-        <div className="checkout-flourish" aria-hidden="true">❦ ───────── ◆ ───────── ❦</div>
-        <h1>{info ? info.title : 'Chọn ghế ngồi'}</h1>
-        {info && (
-          <p className="muted">
-            {info.cinema} · {info.auditorium} ·{' '}
-            {new Date(info.start_time).toLocaleString('vi-VN')}
-          </p>
-        )}
-        <div className="checkout-steps">
-          <span>01 · Chọn phim</span>
-          <strong>02 · Chọn ghế</strong>
-          <span>03 · Thanh toán</span>
+      <header className="seat-hero">
+        <div className="seat-hero-content">
+          <h1>{info ? info.title : 'Chọn ghế ngồi'}</h1>
+          {info && <p>{info.cinema} · {info.auditorium} · {showtimeLabel}</p>}
         </div>
       </header>
+      <div className="checkout-steps seat-booking-steps">
+        <span>01 · Chọn phim</span>
+        <strong>02 · Chọn ghế</strong>
+        <span>03 · Thanh toán</span>
+      </div>
 
       {isNonCustomer && (
         <p className="notice" role="status" style={{ marginBottom: 20 }}>
@@ -325,109 +346,118 @@ export default function SeatPicker() {
         </p>
       )}
 
-      <section className="ornate-card">
-        <div className="row" style={{ margin: '0 0 8px', justifyContent: 'space-between' }}>
-          <div>
-            <div className="eyebrow">AUDITORIUM SEATING PLAN</div>
-            <h2 style={{ margin: '4px 0 0' }}>Sơ đồ khán phòng</h2>
+      <div className="seat-booking-layout">
+        <section className="ornate-card seat-auditorium-card">
+          <div className="seat-card-heading">
+            <h2>Sơ đồ khán phòng</h2>
+            <span className="badge">Tối đa {MAX_SEATS} ghế / đơn</span>
           </div>
-          <span className="badge">Tối đa {MAX_SEATS} ghế / đơn</span>
-        </div>
 
-        <div className="screen">MÀN HÌNH</div>
-
-        {loading && seats.length === 0 ? (
-          <p className="muted" role="status" style={{ textAlign: 'center', padding: '24px 0' }}>
-            Đang tải sơ đồ ghế...
-          </p>
-        ) : (
-          <div className="seat-map" aria-busy={busy}>
-            {rows.map(([r, list]) => (
-              <div key={r} className="seat-row">
-                <b>{r}</b>
-                {list.map((s) => {
-                  const isSelected = picked.includes(s.id)
-                  const nonInteractive =
-                    busy || isStarted || isNonCustomer || s.status !== 'AVAILABLE'
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      disabled={busy}
-                      aria-pressed={isSelected}
-                      aria-disabled={nonInteractive}
-                      title={`${r}${s.seat_number} · ${s.seat_type} · ${s.status}`}
-                      onClick={() => toggle(s)}
-                      className={`seat ${s.seat_type} ${s.status} ${isSelected ? 'selected' : ''}`}
-                    >
-                      {s.seat_number}
-                    </button>
-                  )
-                })}
+          <div className="seat-scroll">
+            <div className="seat-map" aria-busy={busy} style={{ '--seat-columns': stageColumns }}>
+              <div className="seat-stage">
+                <img src="/artwork/seat-opera-stage.webp" alt="Vị trí màn chiếu" />
               </div>
-            ))}
-          </div>
-        )}
-
-        {/* SP-01: Bảng chú thích dùng chính CSS class .seat để khớp 100% màu sắc và đường viền */}
-        <div style={{ marginTop: 24, paddingTop: 18, borderTop: '1px solid var(--line)' }}>
-          <div className="legend" style={{ marginTop: 0 }}>
-            <strong style={{ color: 'var(--ink)' }}>Loại ghế:</strong>
-            <span style={legendItemStyle}>
-              <span className="seat STANDARD AVAILABLE" style={SWATCH_STYLE} aria-hidden="true">A1</span>
-              <span>Thường</span>
-            </span>
-            <span style={legendItemStyle}>
-              <span className="seat VIP AVAILABLE" style={SWATCH_STYLE} aria-hidden="true">V1</span>
-              <span>VIP</span>
-            </span>
-            <span style={legendItemStyle}>
-              <span className="seat COUPLE AVAILABLE" style={SWATCH_STYLE} aria-hidden="true">C1</span>
-              <span>Couple (Ghế đôi)</span>
-            </span>
-          </div>
-
-          <div className="legend" style={{ marginTop: 14 }}>
-            <strong style={{ color: 'var(--ink)' }}>Trạng thái:</strong>
-            <span style={legendItemStyle}>
-              <span className="seat STANDARD selected" style={SWATCH_STYLE} aria-hidden="true">✓</span>
-              <span>Bạn đang chọn</span>
-            </span>
-            <span style={legendItemStyle}>
-              <span className="seat STANDARD HELD" style={SWATCH_STYLE} aria-hidden="true">…</span>
-              <span>Đang được giữ</span>
-            </span>
-            <span style={legendItemStyle}>
-              <span className="seat STANDARD BOOKED" style={SWATCH_STYLE} aria-hidden="true">✕</span>
-              <span>Đã bán</span>
-            </span>
-          </div>
-        </div>
-
-        <div className="ornament-divider" aria-hidden="true">◆</div>
-
-        <div
-          className="row"
-          style={{
-            margin: 0,
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <div>
-              <strong>
-                Đã chọn: {picked.length}/{MAX_SEATS} ghế
-              </strong>
-            </div>
-            <div className="muted" style={{ fontSize: 13 }}>
-              {selectedLabels.length > 0
-                ? `Vị trí ghế: ${selectedLabels.join(', ')}`
-                : 'Chọn các ghế còn trống trên sơ đồ để tiếp tục.'}
+              {loading && seats.length === 0 ? (
+                <p className="muted" role="status" style={{ textAlign: 'center', padding: '24px 0' }}>
+                  Đang tải sơ đồ ghế...
+                </p>
+              ) : rows.map(([r, list]) => (
+                <div key={r} className="seat-row">
+                  <b>{r}</b>
+                  {list.map((s) => {
+                    const isSelected = picked.includes(s.id)
+                    const nonInteractive =
+                      busy || isStarted || isNonCustomer || s.status !== 'AVAILABLE'
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        disabled={busy}
+                        aria-pressed={isSelected}
+                        aria-disabled={nonInteractive}
+                        title={`${r}${s.seat_number} · ${s.seat_type} · ${s.status}`}
+                        onClick={() => toggle(s)}
+                        className={`seat ${s.seat_type} ${s.status} ${isSelected ? 'selected' : ''}`}
+                      >
+                        <span className="seat-number">{s.seat_number}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="row" style={{ margin: 0 }}>
+          {/* SP-01: Bảng chú thích dùng chính CSS class .seat để khớp 100% màu sắc và đường viền */}
+          <div className="seat-legend-panel">
+            <div className="legend" style={{ marginTop: 0 }}>
+              <strong style={{ color: 'var(--ink)' }}>Loại ghế:</strong>
+              <span style={legendItemStyle}>
+                <span className="seat STANDARD AVAILABLE" style={SWATCH_STYLE} aria-hidden="true"><span className="seat-number">A1</span></span>
+                <span>Thường</span>
+              </span>
+              <span style={legendItemStyle}>
+                <span className="seat VIP AVAILABLE" style={SWATCH_STYLE} aria-hidden="true"><span className="seat-number">V1</span></span>
+                <span>VIP</span>
+              </span>
+              <span style={legendItemStyle}>
+                <span className="seat COUPLE AVAILABLE" style={SWATCH_STYLE} aria-hidden="true"><span className="seat-number">C1</span></span>
+                <span>Couple (Ghế đôi)</span>
+              </span>
+            </div>
+
+            <div className="legend" style={{ marginTop: 14 }}>
+              <strong style={{ color: 'var(--ink)' }}>Trạng thái:</strong>
+              <span style={legendItemStyle}>
+                <span className="seat STANDARD selected" style={SWATCH_STYLE} aria-hidden="true"><span className="seat-number">✓</span></span>
+                <span>Bạn đang chọn</span>
+              </span>
+              <span style={legendItemStyle}>
+                <span className="seat STANDARD HELD" style={SWATCH_STYLE} aria-hidden="true"><span className="seat-number">…</span></span>
+                <span>Đang được giữ</span>
+              </span>
+              <span style={legendItemStyle}>
+                <span className="seat STANDARD BOOKED" style={SWATCH_STYLE} aria-hidden="true"><span className="seat-number">✕</span></span>
+                <span>Đã bán</span>
+              </span>
+            </div>
+          </div>
+
+        </section>
+
+        <aside className="ornate-card seat-summary-card" aria-labelledby="seat-summary-title">
+          <h2 id="seat-summary-title">Ghế đã chọn</h2>
+          <div className="seat-summary-selection" aria-live="polite">
+            {selectedLabels.length > 0 ? (
+              <div className="seat-summary-chips">
+                {selectedLabels.map((label) => (
+                  <span className="seat STANDARD selected seat-summary-chip" key={label}><span className="seat-number">{label}</span></span>
+                ))}
+              </div>
+            ) : (
+              <p className="muted">Chọn các ghế còn trống trên sơ đồ để tiếp tục.</p>
+            )}
+            <span className="badge seat-summary-count">{picked.length} / {MAX_SEATS} ghế</span>
+          </div>
+
+          <div className="ornament-divider" aria-hidden="true">◆</div>
+          {info && (
+            <dl className="seat-summary-info">
+              <dt>Phim</dt><dd>{info.title}</dd>
+              <dt>Phòng chiếu</dt><dd>{info.cinema} · {info.auditorium}</dd>
+              <dt>Suất chiếu</dt><dd>{showtimeLabel}</dd>
+              {basePrice && <><dt className="seat-base-price">Giá vé cơ bản</dt><dd className="seat-base-price">{basePrice}</dd></>}
+            </dl>
+          )}
+          <div className="seat-summary-actions">
+            <button
+              type="button"
+              disabled={!picked.length || busy || isStarted || isNonCustomer}
+              onClick={hold}
+            >
+              {busy ? 'Đang giữ ghế...' : 'Tiếp tục (giữ ghế 5 phút)'}
+            </button>
             {picked.length > 0 && (
               <button
                 type="button"
@@ -442,16 +472,9 @@ export default function SeatPicker() {
                 Bỏ chọn tất cả
               </button>
             )}
-            <button
-              type="button"
-              disabled={!picked.length || busy || isStarted || isNonCustomer}
-              onClick={hold}
-            >
-              {busy ? 'Đang giữ ghế...' : 'Tiếp tục (giữ ghế 5 phút)'}
-            </button>
           </div>
-        </div>
-      </section>
+        </aside>
+      </div>
     </main>
   )
 }

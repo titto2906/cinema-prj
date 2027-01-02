@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
+import HomeStage from '../components/HomeStage.jsx'
+import { getFilmInfo } from '../data/filmInfo'
 
 const PAGE_SIZE = 20
 const DEBOUNCE_MS = 280
@@ -20,6 +22,7 @@ export default function Home() {
   const [retryTick, setRetryTick] = useState(0)
 
   const reqIdRef = useRef(0)
+  const catalogRef = useRef(null)
 
   // HM-02: Debounce từ khóa tìm kiếm để không bắn request sau mỗi ký tự gõ nhanh
   useEffect(() => {
@@ -88,19 +91,14 @@ export default function Home() {
 
   return (
     <main className="page">
-      <header className="checkout-heading">
-        <div className="eyebrow">CINEMA STAR · TEATRO CLASSICO</div>
-        <div className="checkout-flourish" aria-hidden="true">❦ ───────── ◆ ───────── ❦</div>
-        <h1>Danh mục phim điện ảnh</h1>
-        <p className="muted">Chọn tác phẩm yêu thích để xem lịch chiếu và đặt ghế trực tuyến</p>
-        <div className="checkout-steps">
-          <strong>01 · Chọn phim</strong>
-          <span>02 · Chọn ghế</span>
-          <span>03 · Thanh toán</span>
-        </div>
-      </header>
+      <HomeStage catalogRef={catalogRef} />
+      <div className="checkout-steps" style={{ marginTop: 0, marginBottom: 28 }}>
+        <strong>01 · Chọn phim</strong>
+        <span>02 · Chọn ghế</span>
+        <span>03 · Thanh toán</span>
+      </div>
 
-      <section className="ornate-card" style={{ marginBottom: 32, padding: '22px 28px' }}>
+      <section ref={catalogRef} className="ornate-card cinema-catalog-target" style={{ marginBottom: 32, padding: '22px 28px' }}>
         <div className="row" style={{ margin: 0, justifyContent: 'space-between' }}>
           <div className="row" style={{ margin: 0 }}>
             <button
@@ -189,7 +187,7 @@ export default function Home() {
                 style={{ display: 'flex', flexDirection: 'column' }}
               >
                 <img
-                  src={m.poster_url || FALLBACK_POSTER}
+                  src={getFilmInfo(m)?.posterUrl || m.poster_url || FALLBACK_POSTER}
                   alt={m.title}
                   loading="lazy"
                   onError={(e) => {
@@ -201,12 +199,12 @@ export default function Home() {
                 <div className="movie-card-content" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                   <div className="row" style={{ margin: '0 0 10px', justifyContent: 'space-between' }}>
                     {m.genre && <span className="badge">{m.genre}</span>}
-                    <span className="muted" style={{ fontSize: 13 }}>{m.duration_minutes} phút</span>
+                    <span className="muted" style={{ fontSize: 13 }}>{getFilmInfo(m)?.runtimeMinutes ?? m.duration_minutes} phút</span>
                   </div>
                   <h3 style={{ marginBottom: 8 }}>{m.title}</h3>
                   {m.release_date && (
                     <div className="muted" style={{ fontSize: 13, marginBottom: 14 }}>
-                      Khởi chiếu: {new Date(m.release_date).toLocaleDateString('vi-VN')}
+                      {getFilmInfo(m) && m.poster_url === getFilmInfo(m).posterUrl ? 'Ngày chiếu demo' : 'Khởi chiếu'}: {new Date(m.release_date).toLocaleDateString('vi-VN')}
                     </div>
                   )}
                   <div style={{ marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--line)', fontWeight: 700, fontSize: 14 }}>

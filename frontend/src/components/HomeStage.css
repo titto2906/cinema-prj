@@ -1,0 +1,276 @@
+/* Catalog only – no changes to shared checkout or admin styles. */
+.cinema-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: clamp(330px, 32vw, 420px);
+  background: #50131d;
+  border: 1px solid #b49a63;
+  box-shadow: 0 10px 26px rgba(65, 42, 25, 0.12);
+  text-align: center;
+}
+
+.cinema-stage-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
+  background: #e8d1a6 url('/artwork/home-grand-theatre.webp') center / cover no-repeat;
+}
+
+.cinema-stage-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(54%, 650px);
+  padding: 83px 12px 28px;
+  color: #fff2d2;
+  text-shadow: none;
+}
+
+.cinema-stage--open .cinema-stage-copy {
+  color: #4e1923;
+  text-shadow: none;
+}
+
+.cinema-stage-name {
+  font: 700 clamp(16px, 2vw, 23px)/1.3 Georgia, 'Times New Roman', serif;
+  letter-spacing: .12em;
+  margin: 0;
+}
+
+.cinema-stage-ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #dabc7d;
+  width: min(230px, 80%);
+  margin: 14px 0;
+}
+
+.cinema-stage--open .cinema-stage-ornament { color: #987338; }
+.cinema-stage-ornament::before,
+.cinema-stage-ornament::after {
+  content: '';
+  height: 1px;
+  background: currentColor;
+  flex: 1;
+}
+
+.cinema-stage h1 {
+  font: 500 clamp(28px, 3.4vw, 48px)/1.16 Georgia, 'Times New Roman', serif;
+  color: inherit;
+  margin: 0;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.cinema-stage h1:focus { outline: none; }
+
+.cinema-stage-subtitle {
+  font: italic clamp(14px, 1.5vw, 18px)/1.45 Georgia, 'Times New Roman', serif;
+  margin: 14px 0 20px;
+}
+
+.cinema-stage .cinema-stage-button {
+  background: #641c2a;
+  color: #fff2d2;
+  border: 3px double #d2ac65;
+  border-radius: 3px;
+  padding: 10px 24px;
+  min-height: 46px;
+  font: 700 17px/1.4 Georgia, 'Times New Roman', serif;
+  box-shadow: 0 4px 13px rgba(31, 8, 12, .24);
+  text-shadow: none;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.cinema-stage .cinema-stage-button:hover {
+  background: #84313c;
+  transform: translateY(-2px);
+}
+
+.cinema-stage .cinema-stage-button:focus-visible {
+  outline: 2px solid #f9e4ae;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #702d35;
+}
+
+.cinema-catalog-target { scroll-margin-top: 115px; }
+
+@media (max-width: 700px) {
+  .cinema-stage { min-height: 320px; }
+  .cinema-stage-art { background-position: center; }
+  .cinema-stage-copy { width: min(88%, 470px); padding: 24px 14px; }
+  .cinema-stage--open .cinema-stage-copy {
+    background: rgba(255, 245, 219, .92);
+    border: 1px solid #ac8950;
+    box-shadow: 0 3px 16px rgba(60, 27, 8, .18);
+  }
+  .cinema-stage-ornament { margin: 10px 0; }
+  .cinema-stage-subtitle { margin: 10px 0 16px; }
+  .cinema-catalog-target { scroll-margin-top: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-stage-copy,
+  .cinema-stage .cinema-stage-button { transition: none; }
+  .cinema-stage .cinema-stage-button:hover { transform: none; }
+}
+
+
+/* A dedicated full-screen theatre entrance. The website is revealed behind
+   the moving panels, rather than scrolling away from an animated banner. */
+.cinema-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+  color: #f8e8c6;
+}
+
+.cinema-intro-panel {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  width: 50.4%;
+  background-color: #451019;
+  background-image:
+    linear-gradient(180deg, rgba(24, 2, 5, .25), rgba(30, 3, 7, .1) 45%, rgba(24, 2, 5, .38)),
+    url('/artwork/home-velvet-curtain.webp');
+  background-size: cover;
+  background-position: center;
+  transition: transform 1250ms cubic-bezier(.66, .04, .25, 1);
+  will-change: transform;
+}
+
+.cinema-intro-panel--left { left: 0; box-shadow: 4px 0 12px rgba(19, 2, 4, .52); }
+.cinema-intro-panel--right { right: 0; background-position: center, right center; }
+.cinema-intro--opening .cinema-intro-panel--left { transform: translateX(-104%); }
+.cinema-intro--opening .cinema-intro-panel--right { transform: translateX(104%); }
+
+.cinema-intro-copy {
+  width: min(96%, 1220px);
+  box-sizing: border-box;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: clamp(16px, 3vh, 44px) 20px;
+  background: radial-gradient(ellipse at center, rgba(34, 3, 9, .55), transparent 73%);
+  text-shadow: 0 2px 12px rgba(16, 1, 3, .95);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.cinema-intro--opening .cinema-intro-copy {
+  opacity: 0;
+  transform: scale(.98);
+  pointer-events: none;
+}
+
+.cinema-intro-brand {
+  font: 500 clamp(48px, min(9vw, 11vh), 108px)/1.1 Georgia, 'Times New Roman', serif;
+  letter-spacing: .025em;
+  color: #f1d49a;
+}
+
+.cinema-intro-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: min(510px, 68%);
+  margin: clamp(16px, 2.9vh, 34px) auto;
+  color: #d4b374;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1;
+}
+
+.cinema-intro-divider::before,
+.cinema-intro-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+}
+.cinema-intro-divider--small {
+  width: min(240px, 42%);
+  font-size: clamp(13px, 1.6vw, 19px);
+}
+
+.cinema-intro-poem {
+  margin: 0;
+  font: italic 500 clamp(24px, min(4.4vw, 5.1vh), 54px)/1.43 Georgia, 'Times New Roman', serif;
+  text-wrap: balance;
+}
+.cinema-intro-poem span,
+.cinema-intro-translation span { display: block; }
+
+.cinema-intro-classico {
+  margin: 8px 0 0;
+  color: #dabe88;
+  font: 600 clamp(14px, min(2.1vw, 3vh), 25px)/1.4 Georgia, 'Times New Roman', serif;
+  letter-spacing: .17em;
+}
+
+.cinema-intro-attribution {
+  color: #e4c58e;
+  font: 500 clamp(15px, min(2.1vw, 2.6vh), 26px)/1.4 Georgia, 'Times New Roman', serif;
+  margin: clamp(15px, 2.5vh, 30px) 0 clamp(16px, 2.6vh, 32px);
+}
+
+.cinema-intro-translation {
+  color: #f2e0c2;
+  margin: 0;
+  font: italic 500 clamp(18px, min(2.7vw, 3.3vh), 35px)/1.45 Georgia, 'Times New Roman', serif;
+  text-wrap: balance;
+}
+
+.cinema-intro .cinema-intro-button {
+  min-width: min(85%, 260px);
+  padding: clamp(12px, 1.9vh, 23px) clamp(24px, 4vw, 52px);
+  border: 3px double #d6b26d;
+  background: #581523;
+  color: #fff0d0;
+  border-radius: 3px;
+  font: 700 clamp(18px, min(2.6vw, 3.4vh), 31px)/1.3 Georgia, 'Times New Roman', serif;
+  box-shadow: 0 6px 20px rgba(25, 2, 5, .4);
+  text-shadow: none;
+}
+.cinema-intro .cinema-intro-button:hover { background: #84313c; }
+.cinema-intro .cinema-intro-button:focus-visible {
+  outline: 2px solid #fff0c7;
+  outline-offset: 5px;
+}
+.cinema-intro .cinema-intro-button:disabled { opacity: 1; }
+
+@media (max-width: 480px) {
+  .cinema-intro-poem { font-size: clamp(16px, 4.8vw, 25px); }
+  .cinema-intro-translation { font-size: clamp(15px, 4vw, 19px); }
+  .cinema-intro .cinema-intro-button { min-width: 0; max-width: 100%; }
+  .cinema-intro-attribution { margin: 12px 0; }
+  .cinema-intro-copy { width: 96%; padding-inline: 8px; }
+  .cinema-intro-brand { font-size: clamp(35px, 12vw, 56px); }
+  .cinema-intro-panel { background-size: auto 100%; }
+}
+
+@media (max-height: 520px) {
+  .cinema-intro-copy { padding-block: 6px; }
+  .cinema-intro-brand { font-size: clamp(24px, 7vh, 38px); }
+  .cinema-intro-poem { font-size: clamp(14px, 3.8vh, 23px); line-height: 1.35; }
+  .cinema-intro-attribution { margin-block: 8px; }
+  .cinema-intro-translation { font-size: clamp(12px, 2.8vh, 16px); line-height: 1.35; }
+  .cinema-intro-classico { margin-top: 4px; }
+  .cinema-intro-divider { margin-block: 8px; }
+  .cinema-intro .cinema-intro-button { padding-block: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-intro-panel, .cinema-intro-copy { transition: none; }
+}

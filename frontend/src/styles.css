@@ -1,3 +1,36 @@
+/* Bundled Vietnamese-capable Lora (SIL OFL 1.1). */
+@font-face {
+  font-family: "Cinema Lora";
+  src: url("/fonts/Lora-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinema Lora";
+  src: url("/fonts/Lora-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinema Lora";
+  src: url("/fonts/Lora-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinema Lora";
+  src: url("/fonts/Lora-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* ==================================================
    CINEMA STAR — RENAISSANCE × TEATRO
    FE-B | Shared Design System
@@ -20,7 +53,7 @@
   --danger: #a12e36;
   --line: #d8cbb2;
 
-  --font-heading: Georgia, "Times New Roman", serif;
+  --font-heading: "Cinema Lora", Georgia, "Times New Roman", serif;
   --font-body: Arial, Helvetica, sans-serif;
 
   --radius: 6px;
@@ -3308,7 +3341,7 @@ button.schedule-delete:not(:disabled):hover {
 /* Information labels */
 
 .admission-ticket .admission-meta span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 1.2px;
@@ -3318,7 +3351,7 @@ button.schedule-delete:not(:disabled):hover {
 /* Information values */
 
 .admission-ticket .admission-meta strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: 17px;
   font-weight: 400;
   line-height: 1.5;
@@ -3330,7 +3363,7 @@ button.schedule-delete:not(:disabled):hover {
 /* Cinema brand */
 
 .admission-ticket .admission-brand {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: 3px;
 }
@@ -3338,7 +3371,7 @@ button.schedule-delete:not(:disabled):hover {
 /* Classical subtitles */
 
 .admission-ticket .eyebrow {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: 2.5px;
 }
@@ -3346,36 +3379,36 @@ button.schedule-delete:not(:disabled):hover {
 /* Seat typography */
 
 .admission-ticket .admission-seat span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: 1px;
 }
 
 .admission-ticket .admission-seat strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
 }
 
 .admission-ticket .admission-seat small {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-style: italic;
 }
 
 /* Admission pass typography */
 
 .admission-ticket .admission-code {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: 1.5px;
 }
 
 .admission-ticket .admission-stub .badge {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
 }
 
 .admission-ticket .admission-stub p {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-style: italic;
   line-height: 1.7;
 }
@@ -3482,7 +3515,7 @@ button.schedule-delete:not(:disabled):hover {
 .checkout-page .concession-info h3,
 .checkout-page .concession-info p,
 .checkout-page .concession-info .price {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
 }
 
 .checkout-page .concession-info h3 {
@@ -3562,7 +3595,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-page .payment-name {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   color: var(--brand);
   font-size: 16px;
   font-weight: 500;
@@ -3619,7 +3652,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-page .payment-options + p.muted {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-style: italic;
   margin-top: 18px;
 }
@@ -3642,18 +3675,18 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-receipt .eyebrow {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: 2.5px;
 }
 
 .checkout-receipt h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   margin: 12px 0;
 }
 
 .checkout-receipt .ticket-code {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   letter-spacing: 2px;
   margin: 16px 0 24px;
@@ -3668,12 +3701,12 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-receipt .reservation-clock span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   letter-spacing: 1.5px;
 }
 
 .checkout-receipt .reservation-clock strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -3681,7 +3714,7 @@ button.schedule-delete:not(:disabled):hover {
 /* Order details */
 
 .checkout-receipt .receipt-line {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: 15px;
   padding: 12px 2px;
   line-height: 1.5;
@@ -3706,14 +3739,14 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-receipt .receipt-total span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 1.6px;
   color: var(--brand);
 }
 
 .checkout-receipt .receipt-total strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(25px, 3vw, 36px);
   font-weight: 600;
   color: var(--brand);
@@ -3723,7 +3756,7 @@ button.schedule-delete:not(:disabled):hover {
 
 .checkout-receipt .checkout-pay,
 .checkout-receipt .checkout-cancel {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-weight: 500;
   min-height: 48px;
   letter-spacing: 0.3px;
@@ -3737,7 +3770,7 @@ button.schedule-delete:not(:disabled):hover {
   margin-top: 26px;
   padding-top: 16px;
   border-top: 1px solid var(--gold-light);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   line-height: 1.8;
 }
 
@@ -3774,7 +3807,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-page .checkout-heading > .eyebrow {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(12px, 1.3vw, 17px);
   font-weight: 600;
   color: var(--brand);
@@ -3789,7 +3822,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-page .checkout-heading > h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(30px, 3.6vw, 52px);
   font-weight: 500;
   letter-spacing: 0;
@@ -3799,7 +3832,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .checkout-page .checkout-heading > p.muted {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(14px, 1.5vw, 19px);
   font-style: italic;
   font-weight: 400;
@@ -3820,7 +3853,7 @@ button.schedule-delete:not(:disabled):hover {
   padding: 18px 0 0;
   border-top: 1px solid var(--gold);
   border-bottom: none;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(12px, 1.2vw, 16px);
   line-height: 1.5;
   color: #705339;
@@ -3906,7 +3939,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .my-tickets-page .tickets-heading > .eyebrow {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(12px, 1.3vw, 17px);
   font-weight: 600;
   color: var(--brand);
@@ -3921,7 +3954,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .my-tickets-page .tickets-heading > h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(32px, 4vw, 55px);
   font-weight: 500;
   letter-spacing: 0;
@@ -3931,7 +3964,7 @@ button.schedule-delete:not(:disabled):hover {
 }
 
 .my-tickets-page .tickets-heading > p.muted {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(14px, 1.5vw, 19px);
   font-style: italic;
   font-weight: 400;
@@ -3975,7 +4008,7 @@ button.schedule-delete:not(:disabled):hover {
   --staff-gold: #ae9158;
   --staff-wine: #732b35;
   --staff-olive: #53644c;
-  --staff-serif: Georgia, "Times New Roman", serif;
+  --staff-serif: var(--font-heading);
 }
 .staff-page.staff-v2 .staff-heading {
   position: relative;
@@ -4289,7 +4322,7 @@ button.schedule-delete:not(:disabled):hover {
   --schedule-gold: #ae9158;
   --schedule-wine: #732b35;
   --schedule-olive: #53644c;
-  --schedule-serif: Georgia, "Times New Roman", serif;
+  --schedule-serif: var(--font-heading);
   --schedule-ink: #43372d;
 }
 .showtimes-admin.schedule-v2 .admin-heading {
@@ -4714,7 +4747,7 @@ button.schedule-delete:not(:disabled):hover {
   --report-wine: #702d35;
   --report-gold: #ae9158;
   --report-olive: #53644c;
-  --report-serif: Georgia, "Times New Roman", serif;
+  --report-serif: var(--font-heading);
   color: var(--report-ink);
 }
 .dashboard-page.dashboard-v2 .admin-heading {

@@ -78,9 +78,6 @@ export default function MovieFeature({ movie }) {
         <h2>Giới thiệu</h2>
         <p className="film-feature-synopsis">{film?.synopsis || 'Thông tin giới thiệu phim chưa được cập nhật.'}</p>
         <Trailer key={movie.title} film={film} title={movie.title} />
-        {localDemo && film.runtimeMinutes !== movie.duration_minutes && (
-          <p className="film-feature-demo-note">Thời lượng xếp lịch thử nghiệm: {movie.duration_minutes} phút.</p>
-        )}
       </div>
     </header>
   )

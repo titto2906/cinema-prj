@@ -1,0 +1,384 @@
+/* Scoped to SeatPicker. No global styles, API, or reservation logic. */
+/* Film-specific, full-screen scenery. The gradient improves legibility without
+   washing the still in cream; the dark fallback also works without an image. */
+.seat-picker-page {
+  position: relative;
+  isolation: isolate;
+  --seat-pitch: 48px;
+  --cinema-gold: #f0d18b;
+  --cinema-cream: #fff1d2;
+  min-height: calc(100vh - 76px);
+}
+.seat-picker-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 8%, #443037, #171318 65%, #0d0c10);
+}
+.seat-picker-page .seat-page-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #171318;
+}
+.seat-picker-page .seat-page-watermark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 38%;
+  opacity: 1;
+}
+.seat-picker-page .seat-page-watermark img[hidden] { display: none; }
+.seat-picker-page .seat-page-watermark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12,10,14,.50) 0%, rgba(12,10,14,.18) 34%, rgba(12,10,14,.19) 72%, rgba(12,10,14,.36) 100%);
+}
+.seat-picker-page > div > a.muted {
+  color: #f9e8cb;
+  text-shadow: 0 2px 5px #100809;
+}
+.seat-picker-page > div > a.muted:hover { color: var(--cinema-gold); }
+.seat-picker-page .seat-hero {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: clamp(18px, 3vw, 40px) 10px 24px;
+}
+.seat-picker-page .seat-hero-content { width: 100%; max-width: 1160px; }
+.seat-picker-page .seat-hero h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 4.2vw, 59px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .015em;
+  color: #f9d993;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0;
+  text-shadow: 0 2px 0 #593218, 0 4px 12px rgba(0,0,0,.85), 0 0 28px rgba(0,0,0,.55);
+}
+.seat-picker-page .seat-hero p {
+  color: var(--cinema-cream);
+  font: 500 clamp(15px, 1.45vw, 20px)/1.5 Georgia, 'Times New Roman', serif;
+  margin: 14px 0 0;
+  text-shadow: 0 2px 6px #0b0709, 0 0 14px #0b0709;
+}
+.seat-picker-page .seat-booking-steps {
+  margin: 18px 0 26px;
+  padding: 6px 0;
+  align-items: center;
+  color: #fff0d6;
+  background: rgba(18,13,17,.32);
+  border-color: #c9a65f;
+  text-shadow: 0 1px 4px #100809;
+}
+.seat-picker-page .seat-booking-steps strong {
+  color: #ffe2a0;
+  border: 1px solid #d7ae59;
+  border-radius: 5px;
+  background: rgba(111,57,16,.78);
+  padding: 4px 14px;
+}
+.seat-picker-page .seat-booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .46fr);
+  gap: 20px;
+  align-items: start;
+}
+.seat-picker-page .seat-auditorium-card,
+.seat-picker-page .seat-summary-card {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 34px);
+  border: 5px double #d7ae65;
+  box-shadow: 0 12px 38px rgba(0,0,0,.36), inset 0 0 0 1px rgba(215,174,101,.2);
+}
+/* A neutral transparent auditorium lets the movie image show through. */
+.seat-picker-page .seat-auditorium-card {
+  --ink: #fff0d6;
+  --muted: #f0dbc4;
+  --gold-light: #bc9350;
+  --gold: #e8bd69;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(12,10,14,.19), rgba(12,10,14,.31));
+  /* No blur: film faces and scenery remain visible through the panel. */
+  text-shadow: 0 1px 3px #0b080c, 0 0 6px #0b080c;
+}
+.seat-picker-page .seat-summary-card {
+  background: linear-gradient(135deg, rgba(255,249,231,.45), rgba(219,184,117,.18)),
+              url('/artwork/parchment.svg') center / 400px repeat #f7ebcf;
+}
+.seat-picker-page .seat-auditorium-card::before,
+.seat-picker-page .seat-auditorium-card::after {
+  color: #e9bf70;
+  text-shadow: 0 1px 2px #160608;
+}
+.seat-picker-page .seat-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.seat-picker-page .seat-card-heading h2,
+.seat-picker-page .seat-summary-card h2 {
+  font: 500 clamp(24px, 2.5vw, 32px)/1.15 Georgia, 'Times New Roman', serif;
+  color: var(--brand);
+  margin: 0;
+}
+.seat-picker-page .seat-card-heading .badge { text-shadow: none; }
+.seat-picker-page .seat-card-heading h2 {
+  color: var(--cinema-cream);
+  font-weight: 600;
+  text-shadow: 0 2px 5px #0b080c, 0 0 8px #0b080c;
+}
+/* Match the stage to the ordinary seat row, not the width of the card. */
+.seat-picker-page .seat-stage {
+  width: calc(var(--seat-columns, 10) * var(--seat-pitch) + 12px);
+  flex-shrink: 0;
+  margin: 0 auto 12px;
+}
+.seat-picker-page .seat-stage img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Preserve the ivory screen and gold frame over the movie still. */
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.40));
+}
+.seat-picker-page .seat-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 3px 0 10px;
+}
+.seat-picker-page .seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  overflow: visible;
+  width: max-content;
+  min-width: 100%;
+  padding: 4px 34px;
+  box-sizing: border-box;
+}
+.seat-picker-page .seat-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: max-content;
+}
+.seat-picker-page .seat-row b {
+  position: absolute;
+  right: calc(100% + 5px);
+  width: 24px;
+  color: var(--cinema-cream);
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+/* Upholstered armchairs: the whole backrest and cushion have opaque color.
+   The explicit element selectors also override the shared stylesheet's
+   .seat.VIP/.seat.COUPLE/.seat.HELD/.seat.BOOKED background declarations. */
+.seat-picker-page :is(button, span).seat {
+  --seat-top: #fff8df;
+  --seat-fill: #efd9aa;
+  --seat-edge: #dab46c;
+  --seat-ink: #432719;
+  --seat-base: #dbb77b;
+  --seat-highlight: #fff8df;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  width: 43px;
+  flex: 0 0 auto;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--seat-ink);
+  padding: 0;
+  box-shadow: none;
+  font: 700 15px/1 Georgia, 'Times New Roman', serif;
+  text-shadow: none;
+}
+.seat-picker-page .seat::before,
+.seat-picker-page .seat::after {
+  position: absolute;
+  content: '';
+  z-index: 0;
+  pointer-events: none;
+  border: 2px solid var(--seat-edge);
+}
+.seat-picker-page .seat::before {
+  inset: 1px 3px 6px;
+  border-radius: 11px 11px 5px 5px;
+  background: linear-gradient(160deg, var(--seat-top), var(--seat-fill) 74%);
+  box-shadow: inset 0 1px 1px var(--seat-highlight),
+              inset 0 -4px 4px rgba(0,0,0,.12),
+              0 2px 3px rgba(0,0,0,.34);
+}
+.seat-picker-page .seat::after {
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 10px;
+  border-radius: 4px 4px 3px 3px;
+  background: linear-gradient(180deg, var(--seat-fill), var(--seat-base));
+  box-shadow: inset 0 1px 0 var(--seat-highlight), 0 2px 2px rgba(0,0,0,.35);
+}
+/* Digits have their own layer, clear of the cushion. */
+.seat-picker-page .seat .seat-number {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font: inherit;
+  z-index: 2;
+  pointer-events: none;
+}
+.seat-picker-page .seat.VIP {
+  --seat-top: #a63145;
+  --seat-fill: #81182c;
+  --seat-edge: #e3a576;
+  --seat-ink: #fff5df;
+  --seat-base: #650c21;
+  --seat-highlight: #d97577;
+}
+.seat-picker-page :is(button, span).seat.COUPLE {
+  width: 52px;
+  --seat-top: #84985d;
+  --seat-fill: #576b3d;
+  --seat-edge: #becb91;
+  --seat-ink: #fff;
+  --seat-base: #3f512d;
+  --seat-highlight: #b5c58b;
+}
+.seat-picker-page .seat.selected {
+  --seat-top: #ffe29a;
+  --seat-fill: #e5b53c;
+  --seat-edge: #ffdf84;
+  --seat-ink: #422307;
+  --seat-base: #bc810f;
+  --seat-highlight: #fff5bf;
+}
+/* Brown and grey are distinct from gold selection and red VIP. */
+.seat-picker-page .seat.HELD {
+  --seat-top: #a76c36;
+  --seat-fill: #77451f;
+  --seat-edge: #c79566;
+  --seat-ink: #fff4db;
+  --seat-base: #4f2c17;
+  --seat-highlight: #d2a071;
+  cursor: not-allowed;
+}
+.seat-picker-page .seat.BOOKED {
+  --seat-top: #87817b;
+  --seat-fill: #5e5b59;
+  --seat-edge: #a8a19a;
+  --seat-ink: #fff;
+  --seat-base: #454342;
+  --seat-highlight: #b7b0a9;
+  cursor: not-allowed;
+}
+.seat-picker-page button.seat:not(:disabled):hover {
+  color: var(--seat-ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.seat-picker-page button.seat.AVAILABLE:not(.selected):not(:disabled):not([aria-disabled="true"]):hover {
+  filter: brightness(1.14);
+}
+.seat-picker-page button.seat[aria-disabled="true"] { cursor: not-allowed; }
+.seat-picker-page button.seat:focus-visible { outline-offset: 1px; }
+.seat-picker-page .seat-legend-panel {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gold-light);
+}
+.seat-picker-page .seat-legend-panel .legend {
+  font-size: 14px;
+  gap: 12px;
+  align-items: center;
+  color: #f5e4ce;
+}
+.seat-picker-page .seat-legend-panel .seat { font-size: 13px; }
+.seat-picker-page .seat-summary-card {
+  position: sticky;
+  top: 92px;
+}
+.seat-picker-page .seat-summary-selection { text-align: center; padding: 22px 0 0; }
+.seat-picker-page .seat-summary-selection p { margin: 0 0 16px; line-height: 1.5; }
+.seat-picker-page .seat-summary-chips {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+.seat-picker-page span.seat.seat-summary-chip { width: 49px; height: 40px; font-size: 16px; }
+.seat-picker-page .seat-summary-count { padding: 6px 18px; font-size: 14px; }
+.seat-picker-page .seat-summary-info {
+  display: grid;
+  grid-template-columns: minmax(85px, .55fr) minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 15px;
+  margin: 0 0 22px;
+  font-size: 15px;
+}
+.seat-picker-page .seat-summary-info dt { color: var(--muted); font-weight: 600; }
+.seat-picker-page .seat-summary-info dd { margin: 0; overflow-wrap: anywhere; font-weight: 500; }
+.seat-picker-page .seat-summary-info dd:first-of-type { color: var(--brand); font: 600 19px/1.3 Georgia, serif; }
+.seat-picker-page .seat-summary-info .seat-base-price {
+  border-top: 1px solid var(--gold-light);
+  margin-top: 3px;
+  padding-top: 16px;
+  color: var(--brand);
+  font-weight: 700;
+}
+.seat-picker-page .seat-summary-info dd.seat-base-price { font-size: 22px; }
+.seat-picker-page .seat-summary-actions { display: grid; gap: 10px; }
+.seat-picker-page .seat-summary-actions button { width: 100%; min-height: 45px; text-align: center; white-space: normal; }
+.seat-picker-page .seat-summary-actions button:not(.secondary) {
+  background: linear-gradient(180deg, #8b2338, #590b1b);
+  border: 1px solid #aa6f4d;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255,220,157,.30);
+}
+.seat-picker-page .seat-summary-actions button:not(.secondary):not(:disabled):hover {
+  background: linear-gradient(180deg, #a03245, #681127);
+}
+@media (max-width: 1050px) {
+  .seat-picker-page .seat-booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .seat-picker-page .seat-summary-card { position: static; }
+  .seat-picker-page .seat-summary-info { grid-template-columns: minmax(110px, .3fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .seat-picker-page { --seat-pitch: 42px; }
+  .seat-picker-page .seat-auditorium-card, .seat-picker-page .seat-summary-card { padding: 20px 14px; }
+  .seat-picker-page :is(button, span).seat { width: 38px; height: 36px; min-height: 36px; }
+  .seat-picker-page .seat .seat-number { height: 19px; }
+  .seat-picker-page :is(button, span).seat.COUPLE { width: 47px; }
+  .seat-picker-page span.seat.seat-summary-chip { width: 48px; height: 40px; }
+  .seat-picker-page .seat-summary-chip .seat-number { height: 22px; }
+  .seat-picker-page .seat-row { gap: 4px; }
+  .seat-picker-page .seat-legend-panel .legend { justify-content: flex-start; }
+}

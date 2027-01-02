@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api/client'
+import MovieFeature from '../components/MovieFeature'
 
 const fmt = (iso) =>
   new Date(iso).toLocaleString('vi-VN', {
@@ -79,32 +80,22 @@ export default function MovieShowtimes() {
   const combinedError = metaError || error
 
   return (
-    <main className="page">
+    <main className="page film-detail-page">
       <div style={{ marginBottom: 12 }}>
         <Link to="/" className="muted" style={{ fontWeight: 600 }}>
           ← Quay lại danh sách phim
         </Link>
       </div>
 
-      <header className="checkout-heading">
-        <div className="eyebrow">CINEMA STAR · TEATRO CLASSICO</div>
-        <div className="checkout-flourish" aria-hidden="true">❦ ───────── ◆ ───────── ❦</div>
-        <h1>{movie ? movie.title : 'Lịch chiếu phim'}</h1>
-        {movie && (
-          <p className="muted">
-            {movie.genre ? `${movie.genre} · ` : ''}
-            Thời lượng {movie.duration_minutes} phút
-            {movie.release_date ? ` · Khởi chiếu ${new Date(movie.release_date).toLocaleDateString('vi-VN')}` : ''}
-          </p>
-        )}
-        <div className="checkout-steps">
-          <strong>01 · Chọn phim &amp; suất chiếu</strong>
-          <span>02 · Chọn ghế</span>
-          <span>03 · Thanh toán</span>
-        </div>
-      </header>
+      <MovieFeature movie={movie && String(movie.id) === String(id) ? movie : null} />
+      <div className="checkout-steps">
+        <strong>01 · Chọn phim &amp; suất chiếu</strong>
+        <span>02 · Chọn ghế</span>
+        <span>03 · Thanh toán</span>
+      </div>
+      <div className="film-section-title"><h2>Lịch chiếu</h2></div>
 
-      <section className="ornate-card" style={{ marginBottom: 28, padding: '22px 28px' }}>
+      <section className="ornate-card film-schedule-filters">
         <div className="row" style={{ margin: 0, alignItems: 'flex-end' }}>
           <div className="field" style={{ flex: '1 1 220px' }}>
             <label htmlFor="filter-cinema">Rạp chiếu</label>
@@ -163,15 +154,14 @@ export default function MovieShowtimes() {
 
       {loading ? (
         <div className="ornate-card" role="status" style={{ textAlign: 'center' }}>
-          <div className="eyebrow">LOADING SCHEDULE</div>
           <p className="muted" style={{ marginBottom: 0 }}>Đang tải danh sách suất chiếu...</p>
         </div>
       ) : !combinedError && list.length === 0 ? (
-        <div className="ornate-card" role="status" style={{ textAlign: 'center' }}>
-          <div className="eyebrow">NO SHOWTIMES AVAILABLE</div>
+        <div className="ornate-card film-schedule-empty" role="status">
+          <img className="film-empty-illustration" src="/artwork/theatre.svg" alt="" />
           <h3 style={{ marginTop: 8, marginBottom: 8 }}>Chưa có suất chiếu phù hợp</h3>
           <p className="muted" style={{ marginBottom: cinemaId || date ? 16 : 0 }}>
-            Không tìm thấy suất chiếu nào khớp với rạp hoặc ngày bạn đã chọn.
+            {cinemaId || date ? 'Không tìm thấy suất chiếu nào khớp với rạp hoặc ngày bạn đã chọn.' : 'Hiện chưa có suất chiếu sắp tới cho bộ phim này.'}
           </p>
           {(cinemaId || date) && (
             <button
@@ -187,7 +177,7 @@ export default function MovieShowtimes() {
           )}
         </div>
       ) : (
-        <div className="grid">
+        <div className="grid film-showtimes-grid">
           {list.map((s) => {
             const startMs = new Date(s.start_time).getTime()
             const isStarted = Number.isFinite(startMs) && startMs <= now

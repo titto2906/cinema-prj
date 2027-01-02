@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import './AuthTheatre.css'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 
@@ -70,17 +71,14 @@ export default function Login() {
   }
 
   return (
-    <main className="page">
-      <header className="checkout-heading">
-        <div className="eyebrow">CINEMA STAR · TEATRO CLASSICO</div>
-        <div className="checkout-flourish" aria-hidden="true">❦ ───────── ◆ ───────── ❦</div>
-        <h1>Đăng nhập</h1>
-        <p className="muted">Chào mừng bạn trở lại khán phòng điện ảnh Cinema Star</p>
-      </header>
-
-      <section className="ornate-card" style={{ maxWidth: 500, margin: '0 auto' }}>
-        <div className="eyebrow">MEMBER ACCESS</div>
-        <h2 style={{ marginTop: 6 }}>Thông tin tài khoản</h2>
+    <main className="auth-theatre auth-theatre--login">
+      <section className="auth-theatre-card" aria-labelledby="auth-title">
+        <header className="auth-theatre-heading">
+          <div className="auth-theatre-brand">CINEMA STAR</div>
+          <div className="auth-theatre-flourish" aria-hidden="true">❦ ───── ◆ ───── ❦</div>
+          <h1 id="auth-title">Đăng nhập</h1>
+          <p>Chào mừng bạn trở lại Cinema Star</p>
+        </header>
         <div className="ornament-divider" aria-hidden="true">◆</div>
 
         {registeredMsg && !error && (
@@ -90,7 +88,7 @@ export default function Login() {
           <p className="notice error" role="alert">{error}</p>
         )}
 
-        <form className="stack" style={{ maxWidth: '100%' }} onSubmit={submit} noValidate>
+        <form className="stack auth-theatre-form" onSubmit={submit} noValidate>
           <div className="field">
             <label htmlFor="login-email">Email</label>
             <input
@@ -126,29 +124,28 @@ export default function Login() {
           <>
             <div className="ornament-divider" aria-hidden="true">◆</div>
             <div>
-              <div className="eyebrow" style={{ marginBottom: 8 }}>TÀI KHOẢN TRÌNH DIỄN ĐỒ ÁN</div>
-              <div className="row" style={{ margin: '8px 0 6px' }}>
+              <div className="auth-demo-title">TÀI KHOẢN TRÌNH DIỄN ĐỒ ÁN</div>
+              <div className="row auth-demo-buttons">
                 {DEMO_ACCOUNTS.map((acc) => (
                   <button
                     key={acc.email}
                     type="button"
                     className="secondary"
                     disabled={busy}
-                    style={{ minHeight: 34, padding: '6px 12px', fontSize: 12 }}
                     onClick={() => fillDemo(acc)}
                   >
                     {acc.label}
                   </button>
                 ))}
               </div>
-              <p className="muted" style={{ fontSize: 12, margin: 0 }}>
+              <p className="muted auth-demo-note">
                 Chọn vai trò để điền nhanh tài khoản demo (mật khẩu: Password@123).
               </p>
             </div>
           </>
         )}
 
-        <p className="muted" style={{ marginTop: 20, marginBottom: 0, textAlign: 'center', fontSize: 14 }}>
+        <p className="muted auth-theatre-switch">
           Chưa có tài khoản?{' '}
           <Link to="/register" style={{ fontWeight: 700, textDecoration: 'underline' }}>
             Đăng ký khách hàng mới

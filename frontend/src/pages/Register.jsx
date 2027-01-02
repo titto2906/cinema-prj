@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import './AuthTheatre.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 
@@ -80,24 +81,21 @@ export default function Register() {
   }
 
   return (
-    <main className="page">
-      <header className="checkout-heading">
-        <div className="eyebrow">CINEMA STAR · TEATRO CLASSICO</div>
-        <div className="checkout-flourish" aria-hidden="true">❦ ───────── ◆ ───────── ❦</div>
-        <h1>Đăng ký thành viên</h1>
-        <p className="muted">Tạo tài khoản khách hàng để đặt ghế trực tuyến và nhận vé QR</p>
-      </header>
-
-      <section className="ornate-card" style={{ maxWidth: 520, margin: '0 auto' }}>
-        <div className="eyebrow">NEW PATRON REGISTRATION</div>
-        <h2 style={{ marginTop: 6 }}>Thông tin đăng ký</h2>
+    <main className="auth-theatre auth-theatre--register">
+      <section className="auth-theatre-card" aria-labelledby="auth-title">
+        <header className="auth-theatre-heading">
+          <div className="auth-theatre-brand">CINEMA STAR</div>
+          <div className="auth-theatre-flourish" aria-hidden="true">❦ ───── ◆ ───── ❦</div>
+          <h1 id="auth-title">Đăng ký thành viên</h1>
+          <p>Tạo tài khoản để đặt vé trực tuyến và nhận vé QR</p>
+        </header>
         <div className="ornament-divider" aria-hidden="true">◆</div>
 
         {error && (
           <p className="notice error" role="alert">{error}</p>
         )}
 
-        <form className="stack" style={{ maxWidth: '100%' }} onSubmit={submit} noValidate>
+        <form className="stack auth-theatre-form" onSubmit={submit} noValidate>
           <div className="field">
             <label htmlFor="reg-fullname">Họ và tên *</label>
             <input
@@ -167,7 +165,7 @@ export default function Register() {
           </button>
         </form>
 
-        <p className="muted" style={{ marginTop: 20, marginBottom: 0, textAlign: 'center', fontSize: 14 }}>
+        <p className="muted auth-theatre-switch">
           Đã có tài khoản?{' '}
           <Link to="/login" style={{ fontWeight: 700, textDecoration: 'underline' }}>
             Đăng nhập ngay
